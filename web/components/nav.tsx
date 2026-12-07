@@ -13,7 +13,8 @@ export function Nav() {
         <Logo withWord />
         <nav className="flex items-center gap-1 text-sm">
           <span className="hidden md:contents">
-            <Link href="/#how-it-works" className="btn-ghost">How it works</Link>
+            <Link href="/#features" className="btn-ghost">Features</Link>
+            <Link href="/#faq" className="btn-ghost">FAQ</Link>
           </span>
           <Link href="/pricing" className="btn-ghost">Pricing</Link>
           <span className="hidden sm:contents">
