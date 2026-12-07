@@ -26,9 +26,10 @@ const COMMUNITY: MenuItem[] = [
   { key: "messages", href: "/dashboard/messages", label: "Messages", desc: "Your member conversations", icon: MessageSquare },
   { key: "connections", href: "/dashboard/connections", label: "Connections", desc: "Your Fortify network", icon: Network },
 ];
+// Keep the everyday navigation short; the full catalogue remains on the dashboard.
 const GROUPS = [
-  ...NAV_GROUPS.map(group => ({ heading: group.heading, items: group.entries.flatMap(entryKeys).map(key => tool(key)!) as MenuItem[] })),
-  { heading: "Community", items: COMMUNITY },
+  { heading: "Find customers", items: (["pipeline", "leads", "outreach"] as const).map(key => tool(key)!) as MenuItem[] },
+  { heading: "Understand your business", items: (["competitors", "audit", "voice"] as const).map(key => tool(key)!) as MenuItem[] },
 ];
 const ACCOUNT = [
   { key: "profile", href: "/dashboard/profile", label: "Profile" },
@@ -85,6 +86,7 @@ export function DashboardNav({ user: initialUser, owner = false }: { user: Works
     <div className="command-business"><BusinessSwitcher tier={user.tier}/></div>
     <nav className="command-sidebar-scroll">
       <div className="command-primary-links"><NavLink href="/dashboard" active={active === "dashboard"}><LayoutDashboard size={18}/><span>Overview</span></NavLink><NavLink href="/dashboard/missions" active={active === "missions"}><Target size={18}/><span>Growth Missions</span></NavLink><NavLink href="/dashboard/activity" active={active === "activity"}><Activity size={18}/><span>Activity</span></NavLink></div>
+      <NavLink href="/dashboard#toolkit" active={false}><LayoutGrid size={16}/><span>All tools</span></NavLink>
       {GROUPS.map(group => <details key={group.heading} className="command-nav-group" open={group.items.some(item => item.key === active)}><summary>{group.heading}<ChevronDown size={14}/></summary><div>{group.items.map(item => item.soon ? <div key={item.key} className="workspace-menu-link workspace-menu-unavailable" aria-disabled="true"><item.icon size={16}/><span>{item.label}</span><Marker item={item} tier={user.tier}/></div> : <NavLink key={item.key} href={item.href} active={active === item.key}><item.icon size={16}/><span>{item.label}</span><Marker item={item} tier={user.tier}/></NavLink>)}</div></details>)}
     </nav>
     <div className="command-sidebar-footer"><NavLink href="/dashboard/settings" active={active === "settings"}>Settings</NavLink><NavLink href="/dashboard/support" active={active === "support"}>Help & support</NavLink>{ownerLink}{signOut}</div>
@@ -117,6 +119,7 @@ export function DashboardNav({ user: initialUser, owner = false }: { user: Works
           <div className="workspace-mobile-sheet">
             <BusinessSwitcher tier={user.tier}/>
             <section className="workspace-mobile-primary"><NavLink href="/dashboard" active={active === "dashboard"}>Dashboard</NavLink><NavLink href="/dashboard/missions" active={active === "missions"}>Growth Missions</NavLink><NavLink href="/dashboard/activity" active={active === "activity"}>Activity</NavLink></section>
+            <NavLink href="/dashboard#toolkit" active={false}>All tools</NavLink>
             {GROUPS.map(group => <details key={group.heading} className="workspace-mobile-group" open={group.items.some(item => item.key === active)}><summary>{group.heading}<ChevronDown size={15}/></summary><div>{group.items.map(item => item.soon ? <div className="workspace-menu-link workspace-menu-unavailable" key={item.key} aria-disabled="true"><span>{item.label}</span><Marker item={item} tier={user.tier}/></div> : <NavLink key={item.key} href={item.href} active={active === item.key}><span>{item.label}</span><Marker item={item} tier={user.tier}/></NavLink>)}</div></details>)}
             <section className="workspace-mobile-account"><h2>{TIERS[user.tier].name} account</h2>{accountLinks}{ownerLink}{signOut}</section>
           </div>
