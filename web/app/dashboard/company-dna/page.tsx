@@ -19,7 +19,7 @@ export default async function CompanyDnaPage() {
         <div className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight">Company DNA</h1>
           <p className="mt-2 text-sm text-text-muted">
-            Tell Fortify AI everything about your business. This context is used across all AI tools to give you personalised, relevant advice.
+            Tell Halo everything about your business. This context is used across all AI tools to give you personalised, relevant advice.
           </p>
         </div>
         <CompanyDna tier={user.tier} />
