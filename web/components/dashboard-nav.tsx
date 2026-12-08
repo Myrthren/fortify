@@ -46,7 +46,7 @@ function NavLink({ href, active, children }: { href: string; active: boolean; ch
   return <Link href={href} aria-current={active ? "page" : undefined} className="workspace-menu-link">{children}</Link>;
 }
 function Catalog({ active, tier }: { active: string; tier: Tier }) {
-  const current = GROUPS.find(group => group.items.some(item => item.key === active))?.heading ?? "Business";
+  const current = GROUPS.find(group => group.items.some(item => item.key === active))?.heading ?? GROUPS[0].heading;
   const [selected, setSelected] = useState(current);
   useEffect(() => { setSelected(current); }, [current, active]);
   const group = GROUPS.find(item => item.heading === selected)!;
@@ -85,7 +85,7 @@ export function DashboardNav({ user: initialUser, owner = false }: { user: Works
     <div className="command-sidebar-brand"><Logo withWord/></div>
     <div className="command-business"><BusinessSwitcher tier={user.tier}/></div>
     <nav className="command-sidebar-scroll">
-      <div className="command-primary-links"><NavLink href="/dashboard" active={active === "dashboard"}><LayoutDashboard size={18}/><span>Overview</span></NavLink><NavLink href="/dashboard/missions" active={active === "missions"}><Target size={18}/><span>Growth Missions</span></NavLink><NavLink href="/dashboard/activity" active={active === "activity"}><Activity size={18}/><span>Activity</span></NavLink></div>
+      <div className="command-primary-links"><NavLink href="/dashboard" active={active === "dashboard"}><LayoutDashboard size={18}/><span>Overview</span></NavLink><NavLink href="/dashboard/missions" active={active === "missions"}><Target size={18}/><span>Growth Goal</span></NavLink><NavLink href="/dashboard/activity" active={active === "activity"}><Activity size={18}/><span>Activity</span></NavLink></div>
       <NavLink href="/dashboard#toolkit" active={false}><LayoutGrid size={16}/><span>All tools</span></NavLink>
       {GROUPS.map(group => <details key={group.heading} className="command-nav-group" open={group.items.some(item => item.key === active)}><summary>{group.heading}<ChevronDown size={14}/></summary><div>{group.items.map(item => item.soon ? <div key={item.key} className="workspace-menu-link workspace-menu-unavailable" aria-disabled="true"><item.icon size={16}/><span>{item.label}</span><Marker item={item} tier={user.tier}/></div> : <NavLink key={item.key} href={item.href} active={active === item.key}><item.icon size={16}/><span>{item.label}</span><Marker item={item} tier={user.tier}/></NavLink>)}</div></details>)}
     </nav>
@@ -97,7 +97,7 @@ export function DashboardNav({ user: initialUser, owner = false }: { user: Works
         <Logo withWord/>
         <nav className="workspace-primary" aria-label="Main navigation">
           <Link href="/dashboard" aria-current={active === "dashboard" ? "page" : undefined}><LayoutDashboard size={16}/> Dashboard</Link>
-          <Link href="/dashboard/missions" aria-current={active === "missions" ? "page" : undefined}><Target size={16}/> Missions</Link>
+          <Link href="/dashboard/missions" aria-current={active === "missions" ? "page" : undefined}><Target size={16}/> Growth Goal</Link>
           <NavigationDisclosure label="Workspaces" icon={<LayoutGrid size={16}/>} active={GROUPS.some(group => group.items.some(item => item.key === active))} className="workspace-tools-menu"><Catalog active={active} tier={user.tier}/></NavigationDisclosure>
           <Link href="/dashboard/activity" aria-current={active === "activity" ? "page" : undefined}><Activity size={16}/> Activity</Link>
         </nav>
@@ -118,7 +118,7 @@ export function DashboardNav({ user: initialUser, owner = false }: { user: Works
         <NavigationDisclosure label="Navigation" placement="mobile" className="workspace-mobile-menu">
           <div className="workspace-mobile-sheet">
             <BusinessSwitcher tier={user.tier}/>
-            <section className="workspace-mobile-primary"><NavLink href="/dashboard" active={active === "dashboard"}>Dashboard</NavLink><NavLink href="/dashboard/missions" active={active === "missions"}>Growth Missions</NavLink><NavLink href="/dashboard/activity" active={active === "activity"}>Activity</NavLink></section>
+            <section className="workspace-mobile-primary"><NavLink href="/dashboard" active={active === "dashboard"}>Dashboard</NavLink><NavLink href="/dashboard/missions" active={active === "missions"}>Growth Goal</NavLink><NavLink href="/dashboard/activity" active={active === "activity"}>Activity</NavLink></section>
             <NavLink href="/dashboard#toolkit" active={false}>All tools</NavLink>
             {GROUPS.map(group => <details key={group.heading} className="workspace-mobile-group" open={group.items.some(item => item.key === active)}><summary>{group.heading}<ChevronDown size={15}/></summary><div>{group.items.map(item => item.soon ? <div className="workspace-menu-link workspace-menu-unavailable" key={item.key} aria-disabled="true"><span>{item.label}</span><Marker item={item} tier={user.tier}/></div> : <NavLink key={item.key} href={item.href} active={active === item.key}><span>{item.label}</span><Marker item={item} tier={user.tier}/></NavLink>)}</div></details>)}
             <section className="workspace-mobile-account"><h2>{TIERS[user.tier].name} account</h2>{accountLinks}{ownerLink}{signOut}</section>
