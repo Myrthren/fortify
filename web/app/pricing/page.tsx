@@ -12,9 +12,9 @@ import { Check, Coins, Gem, Minus } from "lucide-react";
 
 // PayPal plan ids are public (NEXT_PUBLIC_) and only used by the PayPal button.
 const PAYPAL_PLAN_IDS: Record<PaidKey, string | undefined> = {
-  pro: process.env.NEXT_PUBLIC_PAYPAL_PLAN_PRO,
-  elite: process.env.NEXT_PUBLIC_PAYPAL_PLAN_ELITE,
-  apex: process.env.NEXT_PUBLIC_PAYPAL_PLAN_APEX,
+  pro: process.env.NEXT_PUBLIC_PAYPAL_PLAN_START,
+  elite: process.env.NEXT_PUBLIC_PAYPAL_PLAN_GROW,
+  apex: process.env.NEXT_PUBLIC_PAYPAL_PLAN_SCALE,
 };
 
 const tiers = PLANS;
@@ -35,11 +35,11 @@ const COMPARISON: { section: string; rows: { label: string; cells: [Cell, Cell, 
   {
     section: "Leads and outreach",
     rows: [
-      { label: "Cold outreach messages", cells: ["10 / month", "50 / month", "Unlimited", "Unlimited"] },
-      { label: "Lead Extractor (TikTok, Instagram)", cells: [false, "10 per batch", "25 per batch", "50 per batch"] },
+      { label: "Outreach drafts", cells: ["10 / month", "50 / month", "Unlimited", "Unlimited"] },
+      { label: "Social prospect research (TikTok, Instagram)", cells: [false, "10 per batch", "25 per batch", "50 per batch"] },
       { label: "Lead scoring", cells: [false, true, true, true] },
-      { label: "Fortify Recon (Google Maps leads)", cells: [false, false, true, true] },
-      { label: "Weekly lead pack (new local leads + drafts, Mondays)", cells: [false, false, "15 a week", "25 a week"] },
+      { label: "Local prospect search (Google Maps)", cells: [false, false, true, true] },
+      { label: "Weekly prospects and draft emails (Mondays)", cells: [false, false, "15 a week", "25 a week"] },
       { label: "Outbound Engine (autopilot)", cells: [false, false, SOON(), SOON()] },
     ],
   },
@@ -60,14 +60,14 @@ const COMPARISON: { section: string; rows: { label: string; cells: [Cell, Cell, 
       { label: "Reddit and YouTube comment trends", cells: [false, false, true, true] },
       { label: "Funnel audits", cells: [false, "5 / month", "Unlimited", "Unlimited"] },
       { label: "Competitors tracked", cells: [false, "3", "10", "Unlimited"] },
-      { label: "Competitor Watch (page change alerts)", cells: [false, false, true, true] },
+      { label: "Competitor page alerts (page change alerts)", cells: [false, false, true, true] },
     ],
   },
   {
     section: "Business",
     rows: [
-      { label: "Growth Missions (goal, prospect review, progress)", cells: [false, true, true, true] },
-      { label: "Company DNA (AI memory)", cells: [false, "30k characters", "100k characters", "Unlimited"] },
+      { label: "Growth goal (prospect review and progress)", cells: [false, true, true, true] },
+      { label: "Business profile (AI context)", cells: [false, "30k characters", "100k characters", "Unlimited"] },
       { label: "Meta Ads, Shopify and Revenue dashboards", cells: [false, true, true, true] },
       { label: "Analytics (GA4, Search Console)", cells: [false, SOON(), SOON(), SOON()] },
     ],
@@ -95,7 +95,8 @@ const COMPARISON: { section: string; rows: { label: string; cells: [Cell, Cell, 
 const DELAYS = ["", "anim-d1", "anim-d2", "anim-d3"];
 
 export default async function PricingPage() {
-  const whop = whopCheckoutUrls();
+  const checkoutReady = process.env.FORTIFY_NEW_PRICING_READY === "true";
+  const whop = checkoutReady ? whopCheckoutUrls() : { pro: null, elite: null, apex: null };
   const signedIn = !!(await auth())?.user;
   return (
     <>
@@ -126,7 +127,8 @@ export default async function PricingPage() {
                     {signedIn ? "Go to dashboard" : "Start free"}
                   </a>
                 ) : (
-                  <CheckoutOptions tier={t.key} whopUrl={whop[t.key]} planId={PAYPAL_PLAN_IDS[t.key]} highlight={t.highlight} signedIn={signedIn} />
+                  checkoutReady ? <CheckoutOptions tier={t.key} whopUrl={whop[t.key]} planId={PAYPAL_PLAN_IDS[t.key]} highlight={t.highlight} signedIn={signedIn} /> :
+                    <p className="text-center text-xs text-text-muted">New subscriptions are being prepared.</p>
                 )}
               </PlanCard>
             ))}
@@ -253,7 +255,7 @@ export default async function PricingPage() {
               </table>
             </div>
             <p className="mt-3 text-center text-xs text-text-dim">
-              As a guide, Pro&rsquo;s 500 monthly credits cover about ten lead searches or 25 Lead Extractor profiles.
+              As a guide, Start&rsquo;s 500 monthly credits cover about ten lead searches or 25 social prospect profiles.
             </p>
           </div>
 

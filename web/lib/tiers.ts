@@ -2,16 +2,22 @@ import type { Tier } from "@prisma/client";
 
 export const TIERS = {
   FREE: { name: "Free", price: 0, planId: null },
-  PRO: { name: "Pro", price: 29, planId: process.env.NEXT_PUBLIC_PAYPAL_PLAN_PRO },
-  ELITE: { name: "Elite", price: 79, planId: process.env.NEXT_PUBLIC_PAYPAL_PLAN_ELITE },
-  APEX: { name: "Apex", price: 199, planId: process.env.NEXT_PUBLIC_PAYPAL_PLAN_APEX },
+  PRO: { name: "Start", price: 24, planId: process.env.NEXT_PUBLIC_PAYPAL_PLAN_START },
+  ELITE: { name: "Grow", price: 69, planId: process.env.NEXT_PUBLIC_PAYPAL_PLAN_GROW },
+  APEX: { name: "Scale", price: 149, planId: process.env.NEXT_PUBLIC_PAYPAL_PLAN_SCALE },
 } as const;
 
-export const PLAN_TO_TIER: Record<string, Tier> = {
-  [process.env.NEXT_PUBLIC_PAYPAL_PLAN_PRO ?? ""]: "PRO",
-  [process.env.NEXT_PUBLIC_PAYPAL_PLAN_ELITE ?? ""]: "ELITE",
-  [process.env.NEXT_PUBLIC_PAYPAL_PLAN_APEX ?? ""]: "APEX",
-};
+export const PLAN_TO_TIER: Record<string, Tier> = Object.fromEntries(
+  ([
+    [process.env.NEXT_PUBLIC_PAYPAL_PLAN_START, "PRO"],
+    [process.env.NEXT_PUBLIC_PAYPAL_PLAN_GROW, "ELITE"],
+    [process.env.NEXT_PUBLIC_PAYPAL_PLAN_SCALE, "APEX"],
+    // Legacy subscribers remain identifiable until their provider migration completes.
+    [process.env.NEXT_PUBLIC_PAYPAL_PLAN_PRO, "PRO"],
+    [process.env.NEXT_PUBLIC_PAYPAL_PLAN_ELITE, "ELITE"],
+    [process.env.NEXT_PUBLIC_PAYPAL_PLAN_APEX, "APEX"],
+  ] as const).filter((entry): entry is readonly [string, Tier] => !!entry[0]),
+);
 
 export const TIER_TO_ROLE_ID: Record<Tier, string | undefined> = {
   FREE: undefined,

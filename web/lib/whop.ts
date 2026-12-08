@@ -49,6 +49,10 @@ export function planToTier(): Record<string, Tier> {
   if (process.env.WHOP_PLAN_PRO) map[process.env.WHOP_PLAN_PRO] = "PRO";
   if (process.env.WHOP_PLAN_ELITE) map[process.env.WHOP_PLAN_ELITE] = "ELITE";
   if (process.env.WHOP_PLAN_APEX) map[process.env.WHOP_PLAN_APEX] = "APEX";
+  // Existing subscriptions remain recognisable during the pricing migration.
+  if (process.env.WHOP_PLAN_START) map[process.env.WHOP_PLAN_START] = "PRO";
+  if (process.env.WHOP_PLAN_GROW) map[process.env.WHOP_PLAN_GROW] = "ELITE";
+  if (process.env.WHOP_PLAN_SCALE) map[process.env.WHOP_PLAN_SCALE] = "APEX";
   return map;
 }
 
@@ -128,7 +132,7 @@ export type WhopMembership = { id: string; planId: string; tier: Tier };
  */
 export async function getMemberships(whopUserId: string): Promise<WhopMembership[]> {
   const map = planToTier();
-  if (Object.keys(map).length !== 3) {
+  if (!["PRO", "ELITE", "APEX"].every(tier => Object.values(map).includes(tier as Tier))) {
     throw new Error("Whop plan mapping is not configured; refusing to change access");
   }
 

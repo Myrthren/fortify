@@ -3,9 +3,9 @@ import { ArrowRight, Bot, Gem } from "lucide-react";
 import type { Tier } from "@prisma/client";
 
 const PLANS = [
-  { name: "Pro", price: "£29/mo", line: "500 credits, Brand Voice, lead extraction" },
-  { name: "Elite", price: "£79/mo", line: "Unlimited outreach, Recon, Workflows" },
-  { name: "Apex", price: "£199/mo", line: "No limits, Decision Room, Mastermind Pods" },
+  { name: "Start", price: "£24/mo", line: "500 credits, writing voice, social prospects" },
+  { name: "Grow", price: "£69/mo", line: "Weekly prospects, outreach drafts, workflows" },
+  { name: "Scale", price: "£149/mo", line: "More capacity, decision planning, growth brief" },
 ];
 
 const COMMANDS = ["/hook", "/outreach", "/audit", "/trends", "/competitors", "/profile", "/upgrade"];
