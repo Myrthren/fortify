@@ -8,7 +8,7 @@ import { PAID_PLANS } from "@/lib/plans";
 import { whopCheckoutUrls } from "@/lib/whop-checkout";
 
 export default function WhopPage() {
-  const urls = whopCheckoutUrls();
+  const urls = process.env.FORTIFY_NEW_PRICING_READY === "true" ? whopCheckoutUrls() : { pro: null, elite: null, apex: null };
   return (
     <>
       <Nav />

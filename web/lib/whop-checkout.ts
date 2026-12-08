@@ -10,8 +10,8 @@ export function whopUrl(value: string | undefined): string | null {
 
 export function whopCheckoutUrls() {
   return {
-    pro: whopUrl(process.env.WHOP_CHECKOUT_PRO),
-    elite: whopUrl(process.env.WHOP_CHECKOUT_ELITE),
-    apex: whopUrl(process.env.WHOP_CHECKOUT_APEX),
+    pro: whopUrl(process.env.WHOP_CHECKOUT_START),
+    elite: whopUrl(process.env.WHOP_CHECKOUT_GROW),
+    apex: whopUrl(process.env.WHOP_CHECKOUT_SCALE),
   };
 }

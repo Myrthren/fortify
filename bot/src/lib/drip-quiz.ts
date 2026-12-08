@@ -55,16 +55,16 @@ const TOOLS_BY_BOTTLENECK: string[][] = [
 function recommendTier(a: number[]): { tier: string; why: string } {
   const [, bottleneck, volume, team] = a;
   if (team === 3) {
-    return { tier: "Apex — £199/mo", why: "At five or more people the concierge setup and custom workflows pay for themselves in a week." };
+    return { tier: "Scale — £149/mo", why: "For a larger team, the higher credit allowance and decision planning provide more room to operate." };
   }
   if (team === 2 || volume === 3) {
-    return { tier: "Elite — £79/mo", why: "Daily output or a team means you need the competitor scanner and weekly strategy reports, not just generation." };
+    return { tier: "Grow — £69/mo", why: "A weekly supply of prospects and draft emails can support a regular outreach routine." };
   }
   if (volume === 0 && team === 0) {
-    return { tier: "Start on Free", why: "Ten generations a day is enough to prove the thing works before you pay for anything. Move to Pro when you hit the ceiling." };
+    return { tier: "Start on Free", why: "Try the daily allowance first. Move to Start when you need more prospect research and writing capacity." };
   }
   return {
-    tier: "Pro — £29/mo",
+    tier: "Start — £24/mo",
     why: bottleneck === 1
       ? "Unlimited audits-adjacent work plus Brand Voice is the fastest fix for a page that gets traffic and no conversions."
       : "Unlimited generations and Brand Voice are the two things you will hit first.",

@@ -85,13 +85,13 @@ export default function TermsPage() {
           </p>
           <ul className="text-text-muted text-sm leading-relaxed mb-3 list-disc list-inside space-y-1 pl-2">
             <li>
-              <strong className="text-text">Pro</strong> &mdash; £29.00 per month
+              <strong className="text-text">Start</strong> &mdash; £24.00 per month
             </li>
             <li>
-              <strong className="text-text">Elite</strong> &mdash; £79.00 per month
+              <strong className="text-text">Grow</strong> &mdash; £69.00 per month
             </li>
             <li>
-              <strong className="text-text">Apex</strong> &mdash; £199.00 per month
+              <strong className="text-text">Scale</strong> &mdash; £149.00 per month
             </li>
           </ul>
           <p className="text-text-muted text-sm leading-relaxed mb-3">
