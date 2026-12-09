@@ -26,6 +26,12 @@ function authErrorSummary(error: Error) {
   };
 }
 
+// Auth.js v5 can derive the request host behind Netlify because trustHost is
+// enabled below. A pinned AUTH_URL/NEXTAUTH_URL breaks deploy previews: a
+// sign-in on preview N can otherwise send Discord back to an older preview.
+delete process.env.AUTH_URL;
+delete process.env.NEXTAUTH_URL;
+
 // ── Lazy ban expiry ────────────────────────────────────────────────────────────
 // Only runs when the user is currently flagged as banned.
 // Checks if any timed bans have expired and lifts them in the background.
@@ -90,6 +96,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   // Netlify terminates TLS and forwards the public host. Auth.js otherwise
   // rejects the callback host as untrusted and redirects to ?error=Configuration.
   trustHost: true,
+  // The stable production callback proxies the OAuth response back to the
+  // preview that initiated it. Production and previews must share AUTH_SECRET.
+  redirectProxyUrl: process.env.NODE_ENV === "production" ? "https://fortify-io.com/api/auth" : undefined,
   secret: process.env.AUTH_SECRET,
   logger: {
     // Auth.js otherwise emits only a generic Configuration redirect on
