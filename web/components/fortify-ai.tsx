@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Send, Loader2, Paperclip, X, ShoppingCart, CheckCircle2, XCircle, History, SquarePen, Trash2, Download, AlertCircle, RotateCcw } from "lucide-react";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -248,7 +249,7 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
         } else {
           setMessages((p) => [...p, {
             role: "assistant",
-            content: d.error ?? "Fortify AI could not finish that request.",
+            content: d.error ?? "Halo could not finish that request.",
             error: { retryable: d.retryable === true, requestId: d.requestId },
           }]);
         }
@@ -271,7 +272,7 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
     } catch {
       setMessages((p) => [...p, {
         role: "assistant",
-        content: "Fortify AI could not reach the service. Your message is still here — try again when you are ready.",
+        content: "Halo could not reach the service. Your message is still here — try again when you are ready.",
         error: { retryable: true },
       }]);
     } finally {
@@ -364,8 +365,8 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
             boxShadow: "0 4px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06)",
           }}
         >
-          <span className="fortify-btn-text">✦</span>
-          <span className="fortify-btn-text">Fortify AI</span>
+          <Image src="/halo-icon.png" width={20} height={20} alt="" aria-hidden="true"/>
+          <span className="fortify-btn-text">Halo AI</span>
         </button>
       )}
 
@@ -374,7 +375,7 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
         <div className="fixed inset-0 z-50 flex items-end justify-end p-4 sm:p-6 pointer-events-none">
           <div
             role="dialog"
-            aria-label="Fortify AI"
+            aria-label="Halo AI"
             className="fortify-panel-in pointer-events-auto flex flex-col w-full max-w-md h-[620px] rounded-2xl theme-ai-panel border border-bg-border bg-bg shadow-2xl overflow-hidden"
             onPaste={handlePaste}
             onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); if (onClose) onClose(); else setOpen(false); } }}
@@ -383,11 +384,8 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-bg-border bg-bg-panel">
               <div className="flex items-center gap-2">
-                <span
-                  className="inline-block rounded-full w-2 h-2"
-                  style={{ background: "linear-gradient(135deg,#111,#333)", border: "1px solid rgba(255,255,255,0.25)" }}
-                />
-                <span className="text-sm font-semibold">Fortify AI</span>
+                <Image src="/halo-icon.png" width={24} height={24} alt="" aria-hidden="true"/>
+                <span className="text-sm font-semibold">Halo</span>
                 {usage?.tier && usage.tier !== "FREE" && (
                   <div className="flex items-center gap-1.5">
                     <div className="h-1.5 w-20 overflow-hidden rounded-full bg-bg-elevated">
@@ -422,7 +420,7 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
                     <SquarePen className="h-3.5 w-3.5" />
                   </button>
                 )}
-                <button ref={closeRef} aria-label="Close Fortify AI" onClick={() => onClose ? onClose() : setOpen(false)} className="p-1 text-text-muted hover:text-text transition">
+                <button ref={closeRef} aria-label="Close Halo AI" onClick={() => onClose ? onClose() : setOpen(false)} className="p-1 text-text-muted hover:text-text transition">
                   <X className="h-4 w-4" />
                 </button>
               </div>
@@ -473,13 +471,8 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               {messages.length === 0 && (
                 <div className="text-center py-10">
-                  <div
-                    className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full text-base"
-                    style={{ background: "linear-gradient(135deg,#0a0a0a,#222)", border: "1px solid rgba(255,255,255,0.15)" }}
-                  >
-                    ✦
-                  </div>
-                  <p className="text-base font-semibold mb-1">Hey, I&apos;m Fortify AI.</p>
+                  <Image src="/halo-icon.png" width={48} height={48} alt="" className="mx-auto mb-4"/>
+                  <p className="text-base font-semibold mb-1">Hey, I&apos;m Halo.</p>
                   <p className="text-sm text-text-muted">
                     Ask me anything — or tell me to do something,<br />
                     like &ldquo;change my niche to e-commerce&rdquo;.
@@ -594,7 +587,7 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
               <div className="px-4 py-4 border-t border-bg-border bg-bg-panel text-center">
                 <p className="text-sm font-semibold mb-1">Free trial used up ✦</p>
                 <p className="text-xs text-text-muted mb-3">
-                  Upgrade to keep chatting with Fortify AI.
+                  Upgrade to keep chatting with Halo.
                 </p>
                 <a href="/pricing" className="btn-primary text-xs">
                   Upgrade to Pro →

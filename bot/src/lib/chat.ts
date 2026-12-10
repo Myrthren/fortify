@@ -59,7 +59,7 @@ async function getKnowledge(): Promise<string> {
 
 // ── System prompt builder ───────────────────────────────────────────────────────
 
-const PERSONA = `You are the Fortify AI — a sharp, peer-to-peer co-pilot built for online business operators, founders, and resellers in the Fortify Discord server.`;
+const PERSONA = `You are Halo — a sharp, peer-to-peer co-pilot built for online business operators, founders, and resellers in the Fortify Discord server.`;
 
 const TONE = `TONE
 - Direct, sharp, peer-to-peer. You're talking to operators and founders — not beginners.
@@ -215,14 +215,14 @@ export async function handleMention(message: Message) {
         .setColor(0x000000)
         .setTitle("Fortify — Subscribers Only")
         .setDescription(
-          "The Fortify AI is available to Pro, Elite, and Apex members.\n\nSubscribe to get access: https://fortify-io.com/pricing"
+          "Halo is available to Pro, Elite, and Apex members.\n\nSubscribe to get access: https://fortify-io.com/pricing"
         )
         .setFooter({ text: "Fortify — AI co-pilot for online business" });
       try {
         await message.author.send({ embeds: [embed] });
       } catch {
         const reply = await message.reply(
-          "The Fortify AI is for Pro+ subscribers only. Subscribe at https://fortify-io.com/pricing"
+          "Halo is for Pro+ subscribers only. Subscribe at https://fortify-io.com/pricing"
         );
         setTimeout(() => reply.delete().catch(() => {}), 10_000);
       }
