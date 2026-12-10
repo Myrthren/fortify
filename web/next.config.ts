@@ -4,6 +4,9 @@ import path from "node:path";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Netlify exposes this at build time, not to Functions at runtime. Inlining
+  // the canonical preview origin keeps Auth.js cookies on deploy-preview-N.
+  env: { FORTIFY_PREVIEW_ORIGIN: process.env.CONTEXT === "deploy-preview" ? (process.env.DEPLOY_PRIME_URL ?? "") : "" },
   outputFileTracingRoot: path.resolve(__dirname),
   // Skip lint/type-check during prod build — we run these in CI separately.
   // Avoids spurious build failures on Netlify when CI environments differ.
