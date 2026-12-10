@@ -46,7 +46,7 @@ function NavLink({ href, active, children }: { href: string; active: boolean; ch
   return <Link href={href} aria-current={active ? "page" : undefined} className="workspace-menu-link">{children}</Link>;
 }
 function Catalog({ active, tier }: { active: string; tier: Tier }) {
-  const current = GROUPS.find(group => group.items.some(item => item.key === active))?.heading ?? "Business";
+  const current = GROUPS.find(group => group.items.some(item => item.key === active))?.heading ?? GROUPS[0].heading;
   const [selected, setSelected] = useState(current);
   useEffect(() => { setSelected(current); }, [current, active]);
   const group = GROUPS.find(item => item.heading === selected)!;
