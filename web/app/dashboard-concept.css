@@ -1,6 +1,6 @@
 /* Dashboard concept: a quieter operating surface using Fortify's existing data. */
 .dashboard-concept{max-width:1480px;padding:24px 24px 56px}
-.dashboard-concept-frame{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:720px;overflow:hidden;border:1px solid #303034;border-radius:20px;background:#0c0d0e;box-shadow:0 28px 90px #0008,0 0 0 1px #ffffff08}
+.dashboard-concept-frame{display:grid;grid-template-columns:minmax(0,1fr);min-height:720px;overflow:hidden;border:1px solid #303034;border-radius:20px;background:#0c0d0e;box-shadow:0 28px 90px #0008,0 0 0 1px #ffffff08}
 .dashboard-concept-sidebar{display:flex;flex-direction:column;gap:38px;padding:28px 15px 20px;border-right:1px solid #292a2d;background:linear-gradient(165deg,#161719,#0b0c0d 65%);min-width:0}
 .dashboard-concept-brand{display:flex;align-items:center;gap:10px;padding:0 10px;color:#f6f6f7;font-size:14px;font-weight:750;letter-spacing:.11em}
 .dashboard-concept-brand small{display:block;margin-top:4px;color:#858890;font:500 9px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.13em}
@@ -37,7 +37,7 @@
 .dashboard-concept .workspace-home-view .workspace-feed,.dashboard-concept .workspace-home-view .workspace-attention{min-height:250px;padding:22px}
 .dashboard-concept .home-directory,.dashboard-concept .home-account-help,.dashboard-concept .home-goal-disclosure{border-radius:13px}
 .dashboard-concept :is(a,button,summary):focus-visible{outline:2px solid #f6f6f7;outline-offset:3px}
-@media(max-width:1100px){.dashboard-concept-frame{grid-template-columns:174px minmax(0,1fr)}.dashboard-concept-sidebar{padding-inline:10px}.dashboard-concept .home-focus-grid{grid-template-columns:1fr}.dashboard-concept .workspace-live .workspace-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.dashboard-concept-frame{grid-template-columns:minmax(0,1fr)}.dashboard-concept-sidebar{padding-inline:10px}.dashboard-concept .home-focus-grid{grid-template-columns:1fr}.dashboard-concept .workspace-live .workspace-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.dashboard-concept{padding:12px 12px 40px}.dashboard-concept-frame{display:block;border-radius:15px;min-height:0}.dashboard-concept-sidebar{display:none}.dashboard-concept-content{padding:22px 16px 30px}.dashboard-concept .workspace-command-heading{flex-direction:column;gap:8px}.dashboard-concept .workspace-account-meta{justify-content:flex-start}.dashboard-concept .workspace-home-view .workspace-activity-grid{grid-template-columns:1fr}.dashboard-concept .workspace-live .workspace-metrics>a{min-height:105px}.dashboard-concept .workspace-live .workspace-metrics>a:nth-child(-n+2){border-bottom:1px solid #ffffff16}}
 @media(max-width:420px){.dashboard-concept .workspace-live .workspace-metrics{gap:8px}.dashboard-concept .workspace-live .workspace-metrics>a{padding:14px 12px}.dashboard-concept .workspace-live .workspace-metrics strong{font-size:24px}.dashboard-concept .home-next-action,.dashboard-concept .home-operating-brief{padding:19px}}
 @media(prefers-reduced-motion:reduce){.dashboard-concept-sidebar a,.dashboard-concept .workspace-live .workspace-metrics>a{transition:none}.dashboard-concept .workspace-live .workspace-metrics>a:hover{transform:none}}
