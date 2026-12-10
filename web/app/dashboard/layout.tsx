@@ -15,6 +15,7 @@ import "../navigation-performance.css";
 import "../workspace-refinement.css";
 import "../workspace-tutorial.css";
 import "../command-centre.css";
+import "../dashboard-concept.css";
 
 // The dashboard reads live announcements and member data. Do not attempt
 // these queries during static generation, when database access may be absent.
