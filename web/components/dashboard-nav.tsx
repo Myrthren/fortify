@@ -46,17 +46,19 @@ function NavLink({ href, active, children }: { href: string; active: boolean; ch
   return <Link href={href} aria-current={active ? "page" : undefined} className="workspace-menu-link">{children}</Link>;
 }
 function Catalog({ active, tier }: { active: string; tier: Tier }) {
-  const current = GROUPS.find(group => group.items.some(item => item.key === active))?.heading ?? "Business";
-  const [selected, setSelected] = useState(current);
-  useEffect(() => { setSelected(current); }, [current, active]);
-  const group = GROUPS.find(item => item.heading === selected)!;
+  const current = GROUPS.find(group => group.items.some(item => item.key === active)) ?? GROUPS[0];
+  const currentHeading = current?.heading;
+  const [selected, setSelected] = useState(currentHeading);
+  useEffect(() => { setSelected(currentHeading); }, [currentHeading, active]);
+  const group = GROUPS.find(item => item.heading === selected) ?? current;
+  if (!group) return null;
   return <>
     <div className="workspace-catalog">
       <nav className="workspace-categories" aria-label="Workspace categories">
-        {GROUPS.map(item => <button key={item.heading} type="button" aria-pressed={item.heading === selected} onClick={() => setSelected(item.heading)}><span>{item.heading}</span><small>{item.items.length}</small></button>)}
+        {GROUPS.map(item => <button key={item.heading} type="button" aria-pressed={item.heading === group.heading} onClick={() => setSelected(item.heading)}><span>{item.heading}</span><small>{item.items.length}</small></button>)}
       </nav>
-      <section className="workspace-catalog-section" aria-label={selected}>
-        <h2>{selected}</h2>
+      <section className="workspace-catalog-section" aria-label={group.heading}>
+        <h2>{group.heading}</h2>
         <ul className="workspace-catalog-list">{group.items.map(item => {
           const content = <><item.icon size={18}/><span><strong>{item.label}</strong><small>{item.desc}</small></span><Marker item={item} tier={tier}/></>;
           return <li key={item.key}>{item.soon ? <div className="workspace-menu-link workspace-menu-unavailable" aria-disabled="true">{content}</div> : <NavLink href={item.href} active={active === item.key}>{content}</NavLink>}</li>;
