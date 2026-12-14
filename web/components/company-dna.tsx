@@ -217,7 +217,7 @@ export function CompanyDna({ tier }: { tier: string }) {
   }
 
   async function removeEntry(id: string) {
-    if (!confirm("Remove this from your Company DNA? Fortify AI will forget this context.")) return;
+    if (!confirm("Remove this from your Company DNA? Halo will forget this context.")) return;
     const res = await fetch("/api/company-dna", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
@@ -241,7 +241,7 @@ export function CompanyDna({ tier }: { tier: string }) {
           <h3 className="font-semibold">Company DNA</h3>
         </div>
         <p className="text-sm text-text-muted mb-4">
-          Tell Fortify AI everything about your business. It will remember your context and give personalised advice. Available on Pro+.
+          Tell Halo everything about your business. It will remember your context and give personalised advice. Available on Pro+.
         </p>
         <Link href="/pricing" className="btn-primary w-fit">Upgrade to Pro</Link>
       </div>
@@ -432,7 +432,7 @@ export function CompanyDna({ tier }: { tier: string }) {
       {loading ? (
         <div className="flex justify-center py-8"><Loader2 className="h-5 w-5 animate-spin text-text-muted" /></div>
       ) : entries.length === 0 ? (
-        <p className="text-center text-sm text-text-muted py-6">No context added yet. Tell Fortify AI about your business.</p>
+        <p className="text-center text-sm text-text-muted py-6">No context added yet. Tell Halo about your business.</p>
       ) : (
         <div className="space-y-3">
           {entries.map((e) => {

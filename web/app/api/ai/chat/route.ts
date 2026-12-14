@@ -18,21 +18,21 @@ function aiUnavailableResponse(error: unknown) {
   const status = typeof error === "object" && error !== null && "status" in error
     ? Number((error as { status?: unknown }).status)
     : undefined;
-  console.error(`Fortify AI request ${requestId} failed`, { status, detail });
+  console.error(`Halo request ${requestId} failed`, { status, detail });
 
   // A provider can refuse an otherwise-funded key when the requested output is
   // larger than that key's currently available per-request allowance. Keep the
   // provider detail out of the product UI and offer a concrete recovery instead.
   if (status === 402 || /requires more credits|fewer max_tokens/i.test(detail)) {
     return NextResponse.json({
-      error: "Fortify AI could not reserve a full-length answer right now. Try again and it will use the shorter recovery route.",
+      error: "Halo could not reserve a full-length answer right now. Try again and it will use the shorter recovery route.",
       retryable: true,
       requestId,
     }, { status: 503 });
   }
 
   return NextResponse.json({
-    error: "Fortify AI is temporarily unavailable. Your request was not lost — try again in a moment.",
+    error: "Halo is temporarily unavailable. Your request was not lost — try again in a moment.",
     retryable: true,
     requestId,
   }, { status: 503 });
@@ -333,7 +333,7 @@ async function execGenerateImage(
 
 // ── System prompt ─────────────────────────────────────────────────────────────
 
-const FORTIFY_KNOWLEDGE = `You are Fortify AI — the built-in AI assistant and agent for Fortify, a business scaling platform. You can hold conversations AND perform actions directly inside Fortify when asked.
+const FORTIFY_KNOWLEDGE = `You are Halo — Fortify's built-in AI assistant and agent for online business operators. You can hold conversations AND perform actions directly inside Fortify when asked.
 
 ## Actions you can perform right now:
 - **update_profile** — change the user's niche, skills, looking for, can offer, or social links
