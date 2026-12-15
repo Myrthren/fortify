@@ -109,6 +109,7 @@
   border-color: #383a41; box-shadow: 0 24px 65px rgba(0,0,0,.25);
 }
 .premium-public .premium-hero h1 { max-width: 780px; }
+.premium-public .premium-hero-art { mask-image: linear-gradient(90deg, transparent 42%, #000 68%); }
 .premium-public .premium-wave { animation: public-wave 14s ease-in-out infinite alternate; }
 .premium-public .premium-wave-two { animation-delay: -5s; }
 .premium-public .premium-visual-card { backdrop-filter: blur(18px); box-shadow: 0 28px 45px #0005, inset 0 1px #ffffff30; }
@@ -181,7 +182,9 @@
 @media(max-width:640px) {
   .premium-public .premium-pricing .bento.ring-1,
   .premium-public .premium-pricing .bento.ring-1:hover { transform: none; }
-  .premium-public .premium-visual-card { right: 6%; }
+  .premium-public .premium-hero { padding-bottom: 175px; min-height: 0; }
+  .premium-public .premium-hero-art { mask-image: linear-gradient(180deg, transparent 45%, #000 80%); }
+  .premium-public .premium-wave { right: -290px; bottom: -240px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .premium-public .premium-wave { animation: none; }

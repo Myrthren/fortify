@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Check, Search, Send, ChartNoAxesCombined } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -24,11 +23,6 @@ export default function HomePage() {
         </div>
         <div className="premium-hero-art" aria-hidden="true">
           <div className="premium-wave premium-wave-one"/><div className="premium-wave premium-wave-two"/>
-          <div className="premium-visual-card">
-            <div className="premium-visual-top"><Image src="/fortify-logo.png" alt="" width={28} height={28}/><span>YOUR NEXT OPPORTUNITY</span><span>01 / 03</span></div>
-            <div className="premium-visual-main"><span>Research → Outreach → Progress</span><strong>A better way to find your next customer.</strong></div>
-            <div className="premium-visual-bottom"><span>Find prospects</span><span>Review the message</span><span>Track the next step</span></div>
-          </div>
         </div>
       </section>
       <section id="how-it-works" className="premium-section premium-steps">
