@@ -1197,7 +1197,7 @@ model DripMetric {
 // One owner-controlled appearance choice shared by the website and all visitors.
 model SiteAppearance {
   id              String   @id @default("global")
-  theme           String   @default("scifi")
+  theme           String   @default("dark")
   workspaceLayout String   @default("classic")
   updatedBy       String?
   updatedAt       DateTime @updatedAt

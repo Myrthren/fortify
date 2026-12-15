@@ -18,7 +18,7 @@ export function SiteThemeSync() {
         if (!response.ok) return;
         const data = await response.json();
         if (!disposed && !request.signal.aborted) {
-          if (isSiteTheme(data.theme)) document.documentElement.dataset.theme = data.theme;
+          if (isSiteTheme(data.theme)) document.documentElement.dataset.defaultColorMode = data.theme;
           if (isWorkspaceLayout(data.workspaceLayout)) document.documentElement.dataset.workspaceLayout = data.workspaceLayout;
         }
       } catch { /* Keep the last applied theme while offline. */ }
@@ -33,7 +33,7 @@ export function SiteThemeSync() {
       const theme = (event as CustomEvent<SiteTheme>).detail;
       if (!isSiteTheme(theme)) return;
       pending?.abort();
-      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.defaultColorMode = theme;
     };
     void sync();
     const interval = window.setInterval(sync, 30_000);
