@@ -1,20 +1,20 @@
 /* Fortify public pages share one material system in two colour modes. */
 .premium-public {
-  --public-bg: #090a0e;
-  --public-surface: #15171d;
-  --public-raised: #1c1f27;
+  --public-bg: #050505;
+  --public-surface: #111111;
+  --public-raised: #1b1b1b;
   --public-ink: #f6f7f9;
-  --public-muted: #b0b5c3;
-  --public-subtle: #858b9b;
-  --public-line: #343844;
-  --public-glint: #a9b6df28;
+  --public-muted: #b3b3b3;
+  --public-subtle: #858585;
+  --public-line: #303030;
+  --public-glint: #ffffff1a;
   --public-shadow: #0008;
-  --hero-top: #252a39;
-  --hero-bottom: #0c0e14;
-  --hero-light: #8290bc45;
-  --wave-shine: #d7def5;
-  --wave-mid: #667394;
-  --wave-dark: #111620;
+  --hero-top: #202020;
+  --hero-bottom: #080808;
+  --hero-light: #ffffff1c;
+  --wave-shine: #e8e8e8;
+  --wave-mid: #737373;
+  --wave-dark: #101010;
   min-height: 100vh;
   display: flow-root;
   color: var(--public-ink);
