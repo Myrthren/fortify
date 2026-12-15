@@ -18,7 +18,6 @@ export function Logo({
         alt="Fortify"
         width={size}
         height={size}
-        className="rounded-md ring-1 ring-white/10"
         priority
       />
       {withWord && (
