@@ -127,6 +127,15 @@
 :root[data-theme] .workspace-shell .theme-ai-panel .bg-bg-panel { background: transparent; }
 :root[data-theme] .workspace-shell .theme-ai-composer { background: var(--work-surface); border-color: var(--work-line); border-radius: 18px; }
 
+:root[data-theme] .workspace-shell .workspace-glass-dialog {
+  background: var(--work-glass);
+  border-color: var(--work-glass-line);
+  border-radius: 25px;
+  box-shadow: 0 32px 90px var(--work-shadow), inset 0 1px 0 #ffffff25;
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  backdrop-filter: blur(28px) saturate(1.2);
+}
+
 @media (max-width: 1099px) {
   :root[data-theme] .workspace-shell .workspace-disclosure-mobile .workspace-disclosure-panel { border-radius: 0 0 22px 22px; }
 }
