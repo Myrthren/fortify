@@ -372,11 +372,15 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
 
       {/* ── Chat panel ── */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-end p-4 sm:p-6 pointer-events-none">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 backdrop-blur-sm sm:p-6"
+          onMouseDown={event => { if (event.target === event.currentTarget) { if (onClose) onClose(); else setOpen(false); } }}
+        >
           <div
             role="dialog"
+            aria-modal="true"
             aria-label="Halo AI"
-            className="fortify-panel-in pointer-events-auto flex flex-col w-full max-w-md h-[620px] rounded-2xl theme-ai-panel border border-bg-border bg-bg shadow-2xl overflow-hidden"
+            className="fortify-panel-in flex h-[620px] max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-3xl theme-ai-panel border border-bg-border bg-bg-panel/90 shadow-2xl backdrop-blur-xl sm:max-h-[calc(100dvh-3rem)]"
             onPaste={handlePaste}
             onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); if (onClose) onClose(); else setOpen(false); } }}
           >
