@@ -1,18 +1,18 @@
 :root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) {
   color-scheme: light;
-  --bg: #f7f7f9;
-  --bg-subtle: #f1f2f6;
+  --bg: #f5f5f7;
+  --bg-subtle: #efeff1;
   --bg-panel: #fff;
-  --bg-elevated: #edf0f5;
-  --border: #d7dbe3;
-  --border-strong: #bbc2cf;
-  --text: #191b23;
-  --text-muted: #525967;
-  --text-dim: #616878;
-  --accent: #292d3b;
-  --accent-deep: #343b52;
-  --accent-glow: #34467526;
-  scrollbar-color: #a7adba #f7f7f9;
+  --bg-elevated: #e8e8eb;
+  --border: #dedee2;
+  --border-strong: #bcbcc2;
+  --text: #1d1d1f;
+  --text-muted: #55555a;
+  --text-dim: #65656b;
+  --accent: #2b2b2e;
+  --accent-deep: #3e3e43;
+  --accent-glow: #70707826;
+  scrollbar-color: #adadb3 #f5f5f7;
 }
 
 :root[data-theme]:where([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) {
@@ -28,12 +28,12 @@
   & .bento:hover { border-color: var(--border-strong); }
   & .input:focus { border-color: var(--text-muted); }
   & .btn-primary {
-    background: linear-gradient(145deg, #363c4f, #1a1e28);
+    background: linear-gradient(145deg, #363638, #1d1d1f);
     color: #fff;
-    border-color: #303648;
-    box-shadow: 0 6px 14px #202b3c25;
+    border-color: #303033;
+    box-shadow: 0 6px 14px #1d1d1f25;
   }
-  & .btn-primary:hover:not(:disabled) { background: #383f53; color: #fff; }
+  & .btn-primary:hover:not(:disabled) { background: #3c3c40; color: #fff; }
   & .btn-secondary {
     background: var(--bg-elevated);
     border-color: var(--border);
@@ -42,13 +42,13 @@
   }
   & .btn-secondary:hover:not(:disabled) { background: var(--bg-panel); color: var(--text); }
   & .btn-ghost:hover { background: var(--bg-elevated); color: var(--text); }
-  & :is(a, button, summary, input, textarea, select):focus-visible { outline-color: #40567e; }
+  & :is(a, button, summary, input, textarea, select):focus-visible { outline-color: #3e3e43; }
   & :is(input, textarea) { caret-color: var(--text); }
-  & ::selection { background: #d3dcef; color: #1b2538; }
+  & ::selection { background: #d9d9dd; color: #1d1d1f; }
   & .fortify-brand-mark { filter: invert(1); }
   & :is(.dashboard-home, .workspace-header, .command-sidebar) {
-    --shell-muted: #525967;
-    --shell-dim: #606879;
+    --shell-muted: #55555a;
+    --shell-dim: #65656b;
   }
   & :is(.workspace-menu-link, .workspace-primary a, .classic-public-primary a)[aria-current="page"] {
     background: var(--bg-elevated);

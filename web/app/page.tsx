@@ -34,10 +34,12 @@ export default function HomePage() {
             <h2>One place for the work<br />that wins customers.</h2>
           </header>
           <div className="premium-step-grid">
-            {steps.map(({ icon: Icon, title, detail }) => (
+            {steps.map(({ icon: Icon, title, detail }, index) => (
               <article key={title} className="premium-step">
-                <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-                <div><h3>{title}</h3><p>{detail}</p></div>
+                <span className="premium-step-index" aria-hidden="true">0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+                <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
               </article>
             ))}
           </div>
