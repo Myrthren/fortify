@@ -98,9 +98,9 @@ export default async function PricingPage() {
   const whop = whopCheckoutUrls();
   const signedIn = !!(await auth())?.user;
   return (
-    <>
+    <div className="premium-public premium-pricing-page">
       <Nav />
-      <section className="relative overflow-x-clip">
+      <section className="premium-pricing relative overflow-x-clip">
         {/* Ambient background */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
           <div className="aurora aurora-violet left-1/2 top-[-180px] h-[440px] w-[720px] -translate-x-1/2" />
@@ -272,7 +272,7 @@ export default async function PricingPage() {
       </section>
       <FaqSection />
       <Footer />
-    </>
+    </div>
   );
 }
 

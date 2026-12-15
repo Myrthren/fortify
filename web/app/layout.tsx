@@ -10,6 +10,7 @@ import "./immersive-theme.css";
 import "./classic-theme.css";
 import "./public-navigation.css";
 import "./fortify-finish.css";
+import "./premium-public.css";
 
 const BASE_URL = "https://fortify-io.com";
 
