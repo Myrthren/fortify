@@ -11,7 +11,7 @@ const steps = [
 ];
 
 export default function HomePage() {
-  return <div className="premium-public">
+  return <div className="premium-public" data-public-mode="dark">
     <Nav />
     <main>
       <section className="premium-hero">

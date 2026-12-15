@@ -98,7 +98,7 @@ export default async function PricingPage() {
   const whop = whopCheckoutUrls();
   const signedIn = !!(await auth())?.user;
   return (
-    <div className="premium-public premium-pricing-page">
+    <div className="premium-public premium-pricing-page" data-public-mode="dark">
       <Nav />
       <section className="premium-pricing relative overflow-x-clip">
         {/* Ambient background */}
