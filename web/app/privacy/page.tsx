@@ -287,8 +287,8 @@ export default function PrivacyPage() {
           </p>
           <p className="text-text-muted text-sm leading-relaxed mb-3">
             For general support enquiries, contact{" "}
-            <a href="mailto:support@fortify-io.com" className="underline hover:text-text transition-colors">
-              support@fortify-io.com
+            <a href="mailto:fortifyteam.io@gmail.com" className="underline hover:text-text transition-colors">
+              fortifyteam.io@gmail.com
             </a>
             .
           </p>
