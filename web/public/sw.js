@@ -7,7 +7,7 @@
  *  - API routes → network-only (never serve stale API data)
  */
 
-const CACHE = "fortify-v2";
+const CACHE = "fortify-v3";
 const OFFLINE_URL = "/offline";
 
 const PRECACHE = [
