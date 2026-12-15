@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "Can I get a refund?",
-    a: "All sales are final. We do not offer refunds on any subscription tier or credit purchase. You can cancel at any time to stop future billing. For a billing error such as a duplicate charge, email support@fortify-io.com.",
+    a: "All sales are final. We do not offer refunds on any subscription tier or credit purchase. You can cancel at any time to stop future billing. For a billing error such as a duplicate charge, email fortifyteam.io@gmail.com.",
   },
   {
     q: "My AI generation count isn't resetting",

@@ -61,8 +61,8 @@ export default function TermsPage() {
             Access to Fortify requires authentication via Discord OAuth. You are responsible for maintaining the
             security of your Discord account and for all activities that occur under your Fortify account. You must
             notify us immediately at{" "}
-            <a href="mailto:support@fortify-io.com" className="underline hover:text-text transition-colors">
-              support@fortify-io.com
+            <a href="mailto:fortifyteam.io@gmail.com" className="underline hover:text-text transition-colors">
+              fortifyteam.io@gmail.com
             </a>{" "}
             if you suspect unauthorised access.
           </p>
@@ -239,8 +239,8 @@ export default function TermsPage() {
           <p className="text-text-muted text-sm leading-relaxed mb-3">
             You may cancel your subscription at any time with the provider you paid through (PayPal or Whop), or
             contact us at{" "}
-            <a href="mailto:support@fortify-io.com" className="underline hover:text-text transition-colors">
-              support@fortify-io.com
+            <a href="mailto:fortifyteam.io@gmail.com" className="underline hover:text-text transition-colors">
+              fortifyteam.io@gmail.com
             </a>{" "}
             for help. Cancelling a PayPal subscription takes effect at the end of the billing period already paid for; Whop access follows the status of
             your Whop membership. No refunds will be issued for any remaining period.
@@ -293,8 +293,8 @@ export default function TermsPage() {
           </p>
           <p className="text-text-muted text-sm leading-relaxed mb-3">
             <strong className="text-text">Email:</strong>{" "}
-            <a href="mailto:support@fortify-io.com" className="underline hover:text-text transition-colors">
-              support@fortify-io.com
+            <a href="mailto:fortifyteam.io@gmail.com" className="underline hover:text-text transition-colors">
+              fortifyteam.io@gmail.com
             </a>
           </p>
           <p className="text-text-muted text-sm leading-relaxed mb-3">

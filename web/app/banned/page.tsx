@@ -12,8 +12,8 @@ export default function BannedPage() {
         <p className="text-text-muted text-sm leading-relaxed mb-6">
           Your account has been suspended from Fortify. If you believe this is a mistake or
           would like to appeal, please contact us at{" "}
-          <a href="mailto:support@fortify-io.com" className="text-text underline underline-offset-2">
-            support@fortify-io.com
+          <a href="mailto:fortifyteam.io@gmail.com" className="text-text underline underline-offset-2">
+            fortifyteam.io@gmail.com
           </a>
           .
         </p>
