@@ -380,7 +380,8 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
             role="dialog"
             aria-modal="true"
             aria-label="Halo AI"
-            className="fortify-panel-in flex h-[620px] max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-3xl theme-ai-panel border border-bg-border bg-bg-panel/90 shadow-2xl backdrop-blur-xl sm:max-h-[calc(100dvh-3rem)]"
+            className="fortify-panel-in flex h-[620px] max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-3xl theme-ai-panel border border-bg-border shadow-2xl backdrop-blur-xl sm:max-h-[calc(100dvh-3rem)]"
+            style={{ backgroundColor: "color-mix(in srgb, var(--bg-panel) 90%, transparent)", borderColor: "var(--border)" }}
             onPaste={handlePaste}
             onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); if (onClose) onClose(); else setOpen(false); } }}
           >
