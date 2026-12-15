@@ -311,7 +311,7 @@ export function WorkflowsClient({
       {/* ── Buy capacity modal ── */}
       {showBuy && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="card-elevated w-full max-w-sm p-6">
+          <div className="card-elevated workspace-glass-dialog w-full max-w-sm p-6">
             <div className="flex items-center justify-between mb-1">
               <h3 className="font-semibold">Buy workflow capacity</h3>
               <button onClick={() => setShowBuy(false)} className="text-text-muted hover:text-text">
@@ -352,7 +352,7 @@ export function WorkflowsClient({
       {/* ── New workflow modal ── */}
       {showNew && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="card-elevated w-full max-w-sm p-6">
+          <div className="card-elevated workspace-glass-dialog w-full max-w-sm p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold">Create workflow</h3>
               <button onClick={() => setShowNew(false)} className="text-text-muted hover:text-text">
