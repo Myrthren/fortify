@@ -1,4 +1,7 @@
 .premium-public{background:#e9e9ee;color:#111116;min-height:100vh}
+:root[data-theme="original"] .premium-public .classic-public-header{position:relative;max-width:1160px;margin:22px auto 0;border:1px solid rgba(255,255,255,.17);border-radius:999px;background:#151619;box-shadow:0 16px 38px rgba(20,20,30,.19);overflow:visible}
+:root[data-theme="original"] .premium-public .classic-public-topbar{max-width:1160px;padding:16px 24px}
+:root[data-theme="original"] .premium-public .classic-public-account .btn-primary{border-radius:999px}
 .premium-public .theme-scifi-only header{position:relative;background:#151619;border:1px solid rgba(255,255,255,.17);border-radius:999px;max-width:1160px;margin:22px auto 0;box-shadow:0 16px 38px rgba(20,20,30,.19)}
 .premium-public .theme-scifi-only .command-nav{height:68px;padding:0 24px}
 .premium-public .theme-scifi-only .btn-ghost{color:#dedee3}
@@ -46,5 +49,5 @@
 .premium-pricing .bento.ring-1 .btn-primary{background:#17181c;color:#fff}
 .premium-pricing-page .theme-scifi-only header{margin-bottom:0}
 @media(max-width:900px){.premium-hero{margin:16px;padding:68px 6% 300px}.premium-visual-card{top:auto;bottom:45px;right:10%;width:300px}.premium-wave{bottom:-175px}.premium-context-inner{padding:75px 24px;gap:35px}}
-@media(max-width:640px){.premium-public .theme-scifi-only header{margin:10px 10px 0;border-radius:20px}.premium-public .theme-scifi-only .command-nav{padding:0 14px}.premium-hero{margin:10px;padding:55px 25px 285px;border-radius:22px}.premium-hero h1{font-size:clamp(2.8rem,12vw,4.3rem)}.premium-visual-card{width:260px;right:7%;bottom:38px}.premium-step-grid,.premium-context-inner{grid-template-columns:1fr}.premium-section{padding:70px 20px}.premium-step{min-height:190px}.premium-step h3{margin-top:30px}.premium-context-inner{gap:35px}.premium-final{padding:75px 20px}.premium-public footer{margin:0 10px 10px}.premium-pricing{margin:10px;border-radius:22px}.premium-pricing .bento.ring-1{transform:none}}
+@media(max-width:640px){:root[data-theme="original"] .premium-public .classic-public-header{margin:10px 10px 0;border-radius:20px}:root[data-theme="original"] .premium-public .classic-public-topbar{padding:13px 16px}.premium-public .theme-scifi-only header{margin:10px 10px 0;border-radius:20px}.premium-public .theme-scifi-only .command-nav{padding:0 14px}.premium-hero{margin:10px;padding:55px 25px 285px;border-radius:22px}.premium-hero h1{font-size:clamp(2.8rem,12vw,4.3rem)}.premium-visual-card{width:260px;right:7%;bottom:38px}.premium-step-grid,.premium-context-inner{grid-template-columns:1fr}.premium-section{padding:70px 20px}.premium-step{min-height:190px}.premium-step h3{margin-top:30px}.premium-context-inner{gap:35px}.premium-final{padding:75px 20px}.premium-public footer{margin:0 10px 10px}.premium-pricing{margin:10px;border-radius:22px}.premium-pricing .bento.ring-1{transform:none}}
 
