@@ -13,9 +13,9 @@ import { enrollWorkspaceTutorial } from "@/lib/workspace-tutorial";
 const AUTHORIZE_URL = "https://api.whop.com/oauth/authorize";
 const TOKEN_URL = "https://api.whop.com/oauth/token";
 const USERINFO_URL = "https://api.whop.com/oauth/userinfo";
-// NOTE: /v5/app/* requires an *App* API key. Our key is a company/Bot key, which
-// 403s there but works fine on the v2 company-scoped endpoints. Verified 2026-07.
-const MEMBERSHIPS_URL = "https://api.whop.com/v2/memberships";
+// The Current API uses /api/v1 and requires an account_id for membership lists.
+const MEMBERSHIPS_URL = "https://api.whop.com/api/v1/memberships";
+const WHOP_API_VERSION_DATE = "2026-12-04-3";
 
 const SCOPES = ["openid", "profile", "email"].join(" ");
 
@@ -36,6 +36,12 @@ function appApiKey(): string {
   const key = process.env.WHOP_APP_API_KEY;
   if (!key) throw new Error("WHOP_APP_API_KEY not set");
   return key;
+}
+
+function whopAccountId(): string {
+  const accountId = process.env.WHOP_ACCOUNT_ID;
+  if (!accountId) throw new Error("WHOP_ACCOUNT_ID not set");
+  return accountId;
 }
 
 /**
@@ -132,34 +138,55 @@ export async function getMemberships(whopUserId: string): Promise<WhopMembership
     throw new Error("Whop plan mapping is not configured; refusing to change access");
   }
 
-  const url = `${MEMBERSHIPS_URL}?user_id=${encodeURIComponent(whopUserId)}&valid=true`;
-  const res = await fetch(url, {
-    headers: { Authorization: `Bearer ${appApiKey()}` },
-    cache: "no-store",
-    signal: AbortSignal.timeout(10000),
+  const headers = {
+    Authorization: `Bearer ${appApiKey()}`,
+    "Api-Version-Date": WHOP_API_VERSION_DATE,
+  };
+  const params = new URLSearchParams({
+    account_id: whopAccountId(),
+    user_id: whopUserId,
+    first: "100",
   });
-  if (!res.ok) {
-    throw new Error(`Whop memberships lookup failed (${res.status}): ${await res.text()}`);
+  // Preserve access while a payment retry is pending or cancellation is set
+  // for the end of the current billing period.
+  for (const status of ["active", "trialing", "past_due", "canceling"]) {
+    params.append("statuses", status);
   }
 
-  const json = await res.json();
-  if (!Array.isArray(json.data)) throw new Error("Invalid Whop membership response");
-  // Never revoke access from an incomplete result set. The legacy endpoint
-  // exposes pagination metadata; fail safely if another page is present.
-  if (json.pagination?.next_page || json.pagination?.has_more || json.has_more ||
-      (json.pagination?.total_pages > (json.pagination?.current_page ?? 1))) {
-    throw new Error("Whop membership response is paginated; refusing partial reconciliation");
-  }
-  const rows: any[] = json.data;
   const found: WhopMembership[] = [];
-  for (const row of rows) {
-    // v2 returns related records as bare id strings (e.g. plan: "plan_xxx").
-    const planId: string | undefined =
-      typeof row?.plan === "string" ? row.plan : row?.plan?.id ?? row?.plan_id;
-    if (!planId || !map[planId] || !row?.id) continue;
-    found.push({ id: row.id, planId, tier: map[planId] });
+  const seenCursors = new Set<string>();
+  let after: string | null = null;
+  for (let page = 0; page < 100; page++) {
+    if (after) params.set("after", after);
+    const res = await fetch(`${MEMBERSHIPS_URL}?${params}`, {
+      headers,
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      throw new Error(`Whop memberships lookup failed (${res.status}): ${await res.text()}`);
+    }
+
+    const json = await res.json();
+    if (!Array.isArray(json.data) || typeof json.page_info?.has_next_page !== "boolean") {
+      throw new Error("Invalid Whop membership response");
+    }
+    // Follow every cursor and fail closed on a broken/repeating cursor so a
+    // partial result can never revoke a customer's current tier.
+    for (const row of json.data as any[]) {
+      const planId: string | undefined = row?.variant_id;
+      if (!planId || !map[planId] || !row?.id) continue;
+      found.push({ id: row.id, planId, tier: map[planId] });
+    }
+    if (!json.page_info.has_next_page) return found;
+    const next = json.page_info.end_cursor;
+    if (typeof next !== "string" || !next || seenCursors.has(next)) {
+      throw new Error("Whop membership pagination cursor is invalid; refusing partial reconciliation");
+    }
+    seenCursors.add(next);
+    after = next;
   }
-  return found;
+  throw new Error("Whop membership pagination exceeded 100 pages; refusing partial reconciliation");
 }
 
 const TIER_RANK: Record<Tier, number> = { FREE: 0, PRO: 1, ELITE: 2, APEX: 3 };
