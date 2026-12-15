@@ -15,7 +15,7 @@
   scrollbar-color: #a7adba #f7f7f9;
 }
 
-:root[data-theme]:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) {
+:root[data-theme]:where([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) {
   & body { background: var(--bg); }
   & .text-text-muted { color: var(--text-muted); }
   & .text-text-dim { color: var(--text-dim); }

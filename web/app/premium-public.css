@@ -154,7 +154,6 @@
 .premium-public .premium-pricing .bento ul li svg { color: var(--public-ink); }
 
 :root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-hero {
-  background: radial-gradient(circle at 82% 78%,#cbd0d9,transparent 38%),linear-gradient(135deg,#fff,#e9ebef 78%);
   color: #151619; border-color: #fff; box-shadow: 0 24px 65px #1c243018;
 }
 :root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-hero .premium-eyebrow,
@@ -165,7 +164,7 @@
 :root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-hero .premium-button-outline { border-color: #9a9da4; color: #151619; }
 :root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-wave { opacity: .29; }
 :root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-pricing .bento::before { background: radial-gradient(ellipse at 50% 0%,#c6cbd55a,transparent 70%); }
-:root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-pricing .bento.ring-1 { background: #e9ebef; }
+:root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-pricing .bento.ring-1 { border-color: #8d96ab; }
 :root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-pricing .bento.ring-1 .btn-primary { background: #151619; color: #fff; }
 :root:is([data-color-mode="light"], [data-default-color-mode="light"]:not([data-color-mode])) .premium-public .premium-pricing .bento .rounded-full.bg-white { background: #151619; color: #fff; }
 
