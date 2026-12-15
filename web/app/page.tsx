@@ -1,36 +1,77 @@
 import Link from "next/link";
-import { ArrowRight, Check, Search, Send, ChartNoAxesCombined } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Search, Send, ChartNoAxesCombined } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 
 const steps = [
-  { icon: Search, title: "Find prospects", detail: "Discover businesses that fit the customers you want to reach." },
-  { icon: Send, title: "Prepare outreach", detail: "Research each prospect and draft a message you can review." },
-  { icon: ChartNoAxesCombined, title: "Track progress", detail: "Keep your leads and next steps together in one place." },
+  { icon: Search, title: "Find prospects", detail: "Search for businesses that match the customers you want to reach." },
+  { icon: Send, title: "Prepare outreach", detail: "Review research and edit a draft before you send anything." },
+  { icon: ChartNoAxesCombined, title: "Keep momentum", detail: "Track leads, conversations and the next step in one place." },
 ];
 
 export default function HomePage() {
-  return <div className="premium-public">
-    <Nav />
-    <main>
-      <section className="premium-hero">
-        <div className="premium-hero-copy">
-          <h1>Find your next<br className="premium-hero-break" />{" "}customer.</h1>
-          <p>Find prospects, draft outreach in your own voice, and track who to follow up with.</p>
-          <div className="premium-actions"><Link href="/login" className="premium-button premium-button-light">Get started <ArrowRight size={17}/></Link><Link href="#how-it-works" className="premium-button premium-button-outline">See how it works</Link></div>
-          <span className="premium-login-note">Start free with Discord.</span>
-        </div>
-        <div className="premium-hero-art" aria-hidden="true">
-          <div className="premium-wave premium-wave-one"/><div className="premium-wave premium-wave-two"/>
-        </div>
-      </section>
-      <section id="how-it-works" className="premium-section premium-steps">
-        <div className="premium-section-heading"><h2>How Fortify works</h2></div>
-        <div className="premium-step-grid">{steps.map(({ icon: Icon, title, detail }) => <div key={title} className="premium-step"><div className="premium-step-top"><Icon size={22}/></div><h3>{title}</h3><p>{detail}</p></div>)}</div>
-      </section>
-      <section className="premium-context"><div className="premium-context-inner"><div><h2>Outreach that sounds like you</h2><p>Set up who you serve and how you speak. Fortify uses that context as you research leads and prepare messages.</p></div><div className="premium-context-list">{["See why a prospect fits", "Review and edit before outreach", "Keep the next action visible"].map((item) => <div key={item}><strong>{item}</strong><Check size={17}/></div>)}</div></div></section>
-      <section className="premium-final"><h2>Start with the free plan</h2><Link href="/login" className="premium-button premium-button-light">Get started <ArrowRight size={17}/></Link><Link href="/pricing" className="premium-text-link">View plans and pricing</Link></section>
-    </main>
-    <Footer />
-  </div>;
+  return (
+    <div className="premium-public">
+      <Nav />
+      <main>
+        <section className="premium-hero">
+          <div className="premium-hero-copy">
+            <p className="premium-kicker">PROSPECTING, WITH CONTEXT</p>
+            <h1>Find your next <em>customer.</em></h1>
+            <p className="premium-hero-description">Find prospects, prepare outreach in your own voice, and know who to follow up with.</p>
+            <div className="premium-actions">
+              <Link href="/login" className="premium-button premium-button-primary">Get started <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <Link href="#how-it-works" className="premium-button premium-button-secondary">See how it works <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+            <p className="premium-hero-note">Start free · Sign in with Discord</p>
+          </div>
+          <div className="premium-hero-art" aria-hidden="true"><span className="premium-wave premium-wave-one" /><span className="premium-wave premium-wave-two" /></div>
+        </section>
+
+        <section id="how-it-works" className="premium-section premium-process">
+          <header className="premium-section-heading">
+            <p className="premium-kicker">FROM RESEARCH TO REPLY</p>
+            <h2>One place for the work<br />that wins customers.</h2>
+          </header>
+          <div className="premium-step-grid">
+            {steps.map(({ icon: Icon, title, detail }) => (
+              <article key={title} className="premium-step">
+                <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                <div><h3>{title}</h3><p>{detail}</p></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="premium-context">
+          <div className="premium-context-inner">
+            <div className="premium-context-copy">
+              <p className="premium-kicker">BUILT AROUND YOUR BUSINESS</p>
+              <h2>Context carries through.</h2>
+              <p>Tell Fortify who you serve and how you speak. Use that context as you research leads and prepare messages.</p>
+              <Link href="/pricing" className="premium-inline-link">Explore the plans <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </div>
+            <div className="premium-context-list" aria-label="What you control">
+              {[
+                ["Research", "See why a prospect fits your business"],
+                ["Review", "Edit every message before outreach"],
+                ["Progress", "Keep the next action visible"],
+              ].map(([label, text]) => (
+                <div key={label}><span>{label}</span><strong>{text}</strong><Check size={16} aria-hidden="true" /></div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="premium-final">
+          <div>
+            <p className="premium-kicker">START WITH THE FREE PLAN</p>
+            <h2>Make the next move.</h2>
+          </div>
+          <Link href="/login" className="premium-button premium-button-primary">Get started <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
 }
