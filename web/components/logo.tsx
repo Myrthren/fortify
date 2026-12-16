@@ -14,6 +14,7 @@ export function Logo({
   return (
     <Link href="/" className={cn("inline-flex items-center gap-2", className)}>
       <Image
+        className="fortify-brand-mark"
         src="/fortify-logo.png"
         alt="Fortify"
         width={size}

@@ -10,6 +10,8 @@ import "./immersive-theme.css";
 import "./classic-theme.css";
 import "./public-navigation.css";
 import "./fortify-finish.css";
+import "./premium-public.css";
+import "./color-mode.css";
 
 const BASE_URL = "https://fortify-io.com";
 
@@ -65,12 +67,16 @@ export const revalidate = 30;
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const appearance = await getSiteAppearance();
   return (
-    <html lang="en" data-theme={appearance.theme} data-workspace-layout={appearance.workspaceLayout}>
+    <html lang="en" suppressHydrationWarning data-theme="original" data-default-color-mode={appearance.theme} data-workspace-layout={appearance.workspaceLayout}>
       <head>
         <link rel="preload" href="/fonts/archivo/Archivo-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              try {
+                const mode = localStorage.getItem('fortify-public-mode');
+                if (mode === 'light' || mode === 'dark') document.documentElement.dataset.colorMode = mode;
+              } catch {}
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
                   navigator.serviceWorker.register('/sw.js').catch(function() {});

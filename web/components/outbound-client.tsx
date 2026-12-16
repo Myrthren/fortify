@@ -657,7 +657,7 @@ function NewCampaignModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10 backdrop-blur-sm">
-      <div className="card w-full max-w-2xl p-6">
+      <div className="card workspace-glass-dialog w-full max-w-2xl p-6">
         <div className="mb-5 flex items-start justify-between">
           <div>
             <h3 className="text-xl font-bold tracking-tight">New campaign</h3>

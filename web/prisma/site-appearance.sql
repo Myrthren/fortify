@@ -1,7 +1,7 @@
 -- Additive deployment step for the universal site-theme setting.
 CREATE TABLE IF NOT EXISTS "SiteAppearance" (
   "id" TEXT NOT NULL DEFAULT 'global',
-  "theme" TEXT NOT NULL DEFAULT 'scifi',
+  "theme" TEXT NOT NULL DEFAULT 'dark',
   "workspaceLayout" TEXT NOT NULL DEFAULT 'classic',
   "updatedBy" TEXT,
   "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,

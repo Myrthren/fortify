@@ -137,7 +137,7 @@ function MemberModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="card-elevated relative max-h-[90vh] w-full max-w-lg overflow-y-auto p-6"
+        className="card-elevated workspace-glass-dialog relative max-h-[90vh] w-full max-w-lg overflow-y-auto p-6"
       >
         <button
           onClick={onClose}

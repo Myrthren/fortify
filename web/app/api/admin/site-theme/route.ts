@@ -23,7 +23,7 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
   if (!body || typeof body !== "object" || !("theme" in body) || !isSiteTheme(body.theme)) {
-    return NextResponse.json({ error: "Choose Classic or Sci-fi" }, { status: 400 });
+    return NextResponse.json({ error: "Choose Light or Dark" }, { status: 400 });
   }
   try {
     const theme = await saveSiteTheme(body.theme, user.id);

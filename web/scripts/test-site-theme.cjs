@@ -77,17 +77,26 @@ test('new installation defaults to the approved theme and classic workspace with
   const f = fixture();
   const res = await f.get();
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { theme: 'scifi', workspaceLayout: 'classic' });
+  assert.deepEqual(await res.json(), { theme: 'dark', workspaceLayout: 'classic' });
   assert.equal(res.headers.get('cache-control'), 'no-store');
   assert.equal(f.state.writes, 0);
+});
+
+test('legacy theme values get the Dark default', async () => {
+  for (const theme of ['original', 'scifi']) {
+    const f = fixture();
+    f.state.setting = { id: 'global', theme };
+    assert.deepEqual(await (await f.get()).json(), { theme: 'dark', workspaceLayout: 'classic' });
+    assert.equal(f.state.writes, 0);
+  }
 });
 
 test('only authenticated owners can change the universal theme', async () => {
   const f = fixture();
   f.state.session = null;
-  assert.equal((await f.patch(request({ theme: 'original' }))).status, 401);
+  assert.equal((await f.patch(request({ theme: 'light' }))).status, 401);
   f.state.session = { user: { id: 'member' } }; f.state.owner = false;
-  assert.equal((await f.patch(request({ theme: 'original' }))).status, 403);
+  assert.equal((await f.patch(request({ theme: 'light' }))).status, 403);
   assert.equal(f.state.writes, 0);
 });
 
@@ -103,7 +112,7 @@ test('only authenticated owners can change the universal workspace layout', asyn
 test('foreign and missing origins cannot change appearance', async () => {
   const f = fixture();
   for (const origin of ['https://elsewhere.example', '', 'null']) {
-    assert.equal((await f.patch(request({ theme: 'original' }, origin))).status, 403);
+    assert.equal((await f.patch(request({ theme: 'light' }, origin))).status, 403);
   }
   for (const origin of ['https://elsewhere.example', '', 'null']) {
     assert.equal((await f.patchWorkspaceLayout(workspaceLayoutRequest({ workspaceLayout: 'command-centre' }, origin))).status, 403);
@@ -113,7 +122,7 @@ test('foreign and missing origins cannot change appearance', async () => {
 
 test('invalid themes, empty values and malformed JSON never reach storage', async () => {
   const f = fixture();
-  for (const body of [{ theme: 'cyan' }, { theme: '' }, { theme: 1 }, {}, null, '{bad-json']) {
+  for (const body of [{ theme: 'original' }, { theme: 'scifi' }, { theme: 'cyan' }, { theme: '' }, { theme: 1 }, {}, null, '{bad-json']) {
     assert.equal((await f.patch(request(body))).status, 400);
   }
   assert.equal(f.state.writes, 0);
@@ -129,7 +138,7 @@ test('invalid workspace layouts and malformed JSON never reach storage', async (
 
 test('owner can switch both ways and anonymous readers get the same persisted setting', async () => {
   const f = fixture();
-  for (const theme of ['original', 'scifi']) {
+  for (const theme of ['light', 'dark']) {
     const saved = await f.patch(request({ theme }));
     assert.equal(saved.status, 200);
     assert.deepEqual(await saved.json(), { theme });
@@ -148,7 +157,7 @@ test('owner can switch workspace layouts and anonymous readers receive the persi
     assert.equal(saved.status, 200);
     assert.deepEqual(await saved.json(), { workspaceLayout });
     f.state.session = null;
-    assert.deepEqual(await (await f.get()).json(), { theme: 'scifi', workspaceLayout });
+    assert.deepEqual(await (await f.get()).json(), { theme: 'dark', workspaceLayout });
     f.state.session = { user: { id: 'owner' } };
     assert.equal(f.state.setting.updatedBy, 'owner');
   }
@@ -157,9 +166,9 @@ test('owner can switch workspace layouts and anonymous readers receive the persi
 
 test('failed saves are reported without changing the stored theme', async () => {
   const f = fixture();
-  f.state.setting = { id: 'global', theme: 'original' }; f.state.writeFails = true;
-  assert.equal((await f.patch(request({ theme: 'scifi' }))).status, 503);
-  assert.equal(f.state.setting.theme, 'original');
+  f.state.setting = { id: 'global', theme: 'light' }; f.state.writeFails = true;
+  assert.equal((await f.patch(request({ theme: 'dark' }))).status, 503);
+  assert.equal(f.state.setting.theme, 'light');
   assert.equal(f.state.writes, 0);
 });
 
@@ -175,12 +184,12 @@ test('repeated theme reads share one database read and owner edits invalidate it
   const f = fixture();
   await Promise.all([f.get(), f.get(), f.get()]);
   assert.equal(f.state.reads, 1);
-  await f.patch(request({ theme: 'original' }));
-  assert.deepEqual(await (await f.get()).json(), { theme: 'original', workspaceLayout: 'classic' });
+  await f.patch(request({ theme: 'light' }));
+  assert.deepEqual(await (await f.get()).json(), { theme: 'light', workspaceLayout: 'classic' });
   assert.equal(f.state.reads, 2);
   f.state.writeFails = true;
-  assert.equal((await f.patch(request({ theme: 'scifi' }))).status, 503);
-  assert.deepEqual(await (await f.get()).json(), { theme: 'original', workspaceLayout: 'classic' });
+  assert.equal((await f.patch(request({ theme: 'dark' }))).status, 503);
+  assert.deepEqual(await (await f.get()).json(), { theme: 'light', workspaceLayout: 'classic' });
   assert.equal(f.state.reads, 2);
 });
 
@@ -194,7 +203,7 @@ test('storage rejects invalid values even outside the HTTP handler', async () =>
 
 function syncFixture(fetcher) {
   const document = Object.assign(new EventTarget(), {
-    visibilityState: 'visible', documentElement: { dataset: { theme: 'scifi', workspaceLayout: 'classic' } },
+    visibilityState: 'visible', documentElement: { dataset: { defaultColorMode: 'dark', workspaceLayout: 'classic' } },
   });
   let tick, cleanup, cleared = false;
   const window = Object.assign(new EventTarget(), {
@@ -208,7 +217,7 @@ function syncFixture(fetcher) {
   const requireMock = name => {
     if (name === 'react') return { useEffect: fn => { cleanup = fn(); } };
     if (name === 'next/navigation') return { usePathname: () => '/dashboard' };
-    if (name === '@/lib/site-theme') return { isSiteTheme: value => value === 'original' || value === 'scifi' };
+    if (name === '@/lib/site-theme') return { isSiteTheme: value => value === 'light' || value === 'dark' };
     if (name === '@/lib/workspace-layout') return { isWorkspaceLayout: value => value === 'classic' || value === 'command-centre' };
     throw Error(name);
   };
@@ -218,20 +227,20 @@ function syncFixture(fetcher) {
 }
 
 test('open pages adopt global appearance choices and retain them through outages', async () => {
-  let response = { theme: 'original', workspaceLayout: 'command-centre' }, status = 200;
+  let response = { theme: 'light', workspaceLayout: 'command-centre' }, status = 200;
   const f = syncFixture(async (_, options) => {
     assert.equal(options.cache, 'no-store');
     return Response.json(response, { status });
   });
   await new Promise(setImmediate);
-  assert.equal(f.document.documentElement.dataset.theme, 'original');
+  assert.equal(f.document.documentElement.dataset.defaultColorMode, 'light');
   assert.equal(f.document.documentElement.dataset.workspaceLayout, 'command-centre');
   status = 503; response = { error: 'offline' };
   await f.tick();
-  assert.equal(f.document.documentElement.dataset.theme, 'original');
-  status = 200; response = { theme: 'scifi', workspaceLayout: 'classic' };
+  assert.equal(f.document.documentElement.dataset.defaultColorMode, 'light');
+  status = 200; response = { theme: 'dark', workspaceLayout: 'classic' };
   await f.tick();
-  assert.equal(f.document.documentElement.dataset.theme, 'scifi');
+  assert.equal(f.document.documentElement.dataset.defaultColorMode, 'dark');
   assert.equal(f.document.documentElement.dataset.workspaceLayout, 'classic');
   f.cleanup(); assert.equal(f.isCleared(), true);
 });
@@ -239,11 +248,11 @@ test('open pages adopt global appearance choices and retain them through outages
 test('an older in-flight poll cannot undo a freshly saved selection', async () => {
   let resolve;
   const f = syncFixture(() => new Promise(done => { resolve = done; }));
-  f.window.dispatchEvent(new CustomEvent('fortify-theme-saved', { detail: 'scifi' }));
+  f.window.dispatchEvent(new CustomEvent('fortify-theme-saved', { detail: 'dark' }));
   f.window.dispatchEvent(new CustomEvent('fortify-workspace-layout-saved', { detail: 'command-centre' }));
-  resolve(Response.json({ theme: 'original', workspaceLayout: 'classic' }));
+  resolve(Response.json({ theme: 'light', workspaceLayout: 'classic' }));
   await new Promise(setImmediate);
-  assert.equal(f.document.documentElement.dataset.theme, 'scifi');
+  assert.equal(f.document.documentElement.dataset.defaultColorMode, 'dark');
   assert.equal(f.document.documentElement.dataset.workspaceLayout, 'command-centre');
   f.cleanup();
 });

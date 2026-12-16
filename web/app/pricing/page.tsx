@@ -8,7 +8,7 @@ import { whopCheckoutUrls } from "@/lib/whop-checkout";
 import { CREDIT_COSTS } from "@/lib/credit-costs";
 import { auth } from "@/auth";
 import { PLANS, type PaidKey } from "@/lib/plans";
-import { Check, Coins, Gem, Minus } from "lucide-react";
+import { Check, Coins, Minus } from "lucide-react";
 
 // PayPal plan ids are public (NEXT_PUBLIC_) and only used by the PayPal button.
 const PAYPAL_PLAN_IDS: Record<PaidKey, string | undefined> = {
@@ -98,9 +98,9 @@ export default async function PricingPage() {
   const whop = whopCheckoutUrls();
   const signedIn = !!(await auth())?.user;
   return (
-    <>
+    <div className="premium-public premium-pricing-page">
       <Nav />
-      <section className="relative overflow-x-clip">
+      <section className="premium-pricing relative overflow-x-clip">
         {/* Ambient background */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
           <div className="aurora aurora-violet left-1/2 top-[-180px] h-[440px] w-[720px] -translate-x-1/2" />
@@ -109,9 +109,8 @@ export default async function PricingPage() {
 
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="anim-fade-up mb-12 text-center sm:mb-16">
-            <span className="eyebrow"><Gem className="h-3.5 w-3.5" /> Choose your tier</span>
             <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-              Pricing that scales with you.
+              Pricing
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-text-muted">
               Pay monthly, cancel anytime. Every tier unlocks both the site and the Discord bot.
@@ -272,7 +271,7 @@ export default async function PricingPage() {
       </section>
       <FaqSection />
       <Footer />
-    </>
+    </div>
   );
 }
 

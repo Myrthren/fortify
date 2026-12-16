@@ -675,7 +675,7 @@ export function FortifyAI({ initiallyOpen = false, visible, hideLauncher = false
       {/* ── Pack purchase modal ── */}
       {showPacks && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="card-elevated w-full max-w-md p-6">
+          <div className="card-elevated workspace-glass-dialog w-full max-w-md p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold">Buy extra usage</h3>
               <button onClick={() => setShowPacks(false)} className="text-text-muted hover:text-text">

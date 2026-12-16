@@ -1,5 +1,7 @@
 "use client";
 
+import { AppearanceSettings } from "@/components/public-mode-toggle";
+
 import { useEffect, useState } from "react";
 import { WorkspaceMemberSync } from "@/components/workspace-member-sync";
 import { MetaConnectSection } from "@/components/meta-connect";
@@ -255,6 +257,7 @@ export function SettingsClient({
           </p>
         </div>
 
+        <AppearanceSettings />
         <WorkspaceTutorialReplay />
         <BillingAccessSection access={{ tier: user.tier, discordLinked: !!user.discordId, subscription, whop }} />
 

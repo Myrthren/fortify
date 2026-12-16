@@ -31,7 +31,7 @@ export function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/[0.08] bg-[#0a0a0a]/95 backdrop-blur-sm px-4 py-4 sm:px-6">
+    <div className="cookie-consent fixed bottom-0 left-0 right-0 z-50 border-t border-white/[0.08] bg-[#0a0a0a]/95 backdrop-blur-sm px-4 py-4 sm:px-6">
       <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-text-muted">
           We use cookies to keep you signed in and improve your experience.{" "}
@@ -48,7 +48,7 @@ export function CookieBanner() {
           </button>
           <button
             onClick={accept}
-            className="rounded-md bg-white px-4 py-1.5 text-sm font-medium text-bg transition hover:bg-white/90"
+            className="rounded-md bg-white px-4 py-1.5 text-sm font-medium text-black transition hover:bg-white/90"
           >
             Accept
           </button>
