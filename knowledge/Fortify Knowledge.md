@@ -1,3 +1,18 @@
-yokoso watashi no soul society.
+# Fortify knowledge
 
-A victor speaks of how the word should be, and not how it currently operates
+This vault describes Fortify at the repository's current main revision. Source code establishes implementation, not live deployment or provider health.
+
+## Index
+
+- [[Product and positioning]] - audience, purpose and first customer journey.
+- [[Features and access]] - workspaces, tier gates and unavailable areas.
+- [[Architecture and operations]] - stack, AI, billing and release behavior.
+- [[Brand and experience]] - visual identity, Halo and navigation.
+- [[Decisions and discrepancies]] - proposals and facts requiring verification.
+
+## Maintenance
+
+Update the affected note **in the same change** as any Fortify feature, price, access, brand, integration, AI, billing, deployment or operational change. Correct statements made false, link new notes here, and mark proposals and unverified live behavior clearly. The root AGENTS.md applies this rule to coding work; pull requests are checked for a vault update.
+
+Source review: 17 December 2026, main at 7e17cd3 before this vault update.
+
