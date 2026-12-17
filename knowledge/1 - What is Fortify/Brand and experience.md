@@ -6,6 +6,6 @@ The public homepage leads with prospect discovery, outreach preparation and prog
 
 **Halo** is the chosen assistant identity and appears in the app UI. Some bot knowledge and older copy retain earlier wording; see [[Decisions and discrepancies]]. The recent product direction includes white accents and a transparent Halo icon, but a live site-wide visual check was not performed for this note.
 
-Sources: [DESIGN](../DESIGN.md), [homepage](../web/app/page.tsx), [assistant](../web/components/fortify-ai.tsx), [appearance](../web/docs/site-appearance.md), [navigation](../web/docs/navigation-performance.md), [typography](../web/docs/typography-motion.md).
+Sources: [DESIGN](../../DESIGN.md), [homepage](../../web/app/page.tsx), [assistant](../../web/components/fortify-ai.tsx), [appearance](../../web/docs/site-appearance.md), [navigation](../../web/docs/navigation-performance.md), [typography](../../web/docs/typography-motion.md).
 Reviewed against source: 17 December 2026. Visual deployment not checked.
 

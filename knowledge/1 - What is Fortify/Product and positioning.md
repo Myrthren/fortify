@@ -8,6 +8,6 @@ It serves first-time operators who benefit from guidance and experienced operato
 
 Business Setup records identity, offer, audience, demand channels, a 90-day outcome and the current constraint. Active paid-business context informs Advisor and chat. Saved-business limits in code are Free 0, Pro 1, Elite 5, Apex unlimited. Downgrades retain data but restrict switching above capacity.
 
-Sources: [PRODUCT.md](../PRODUCT.md), [homepage](../web/app/page.tsx), [business setup](../web/docs/business-setup.md), [workspace upgrades](../web/docs/workspace-upgrades.md).
+Sources: [PRODUCT.md](../../PRODUCT.md), [homepage](../../web/app/page.tsx), [business setup](../../web/docs/business-setup.md), [workspace upgrades](../../web/docs/workspace-upgrades.md).
 Reviewed against source: 17 December 2026. Live outcomes not checked.
 

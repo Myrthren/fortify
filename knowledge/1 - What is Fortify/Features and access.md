@@ -1,6 +1,6 @@
 # Features and access
 
-This is an implementation map, not a claim that every provider is configured in production. The [dashboard registry](../web/lib/tools.ts), server checks and [tier limits](../web/lib/tiers.ts) take precedence over marketing copy.
+This is an implementation map, not a claim that every provider is configured in production. The [dashboard registry](../../web/lib/tools.ts), server checks and [tier limits](../../web/lib/tiers.ts) take precedence over marketing copy.
 
 | Area | Current behavior | Access / limit |
 | --- | --- | --- |
@@ -27,6 +27,6 @@ Community surfaces include directory, forums, deal board and messages. The Disco
 
 **Unavailable or bounded:** Outbound Engine is Soon unless NEXT_PUBLIC_OUTBOUND_ENABLED is true; Analytics is marked Soon. Mastermind Pods await sufficient Apex membership. Test Track uses manual results and does not persist device-local video. Simulation Lab does not train a real model, execute business actions, or run after its page closes; its session is device-local.
 
-Sources: [tools](../web/lib/tools.ts), [tiers](../web/lib/tiers.ts), [content](../web/docs/feature-replacements.md), [missions](../web/docs/growth-missions.md), [simulation](../web/docs/research-institute.md), [plans](../web/docs/future-plans.md).
+Sources: [tools](../../web/lib/tools.ts), [tiers](../../web/lib/tiers.ts), [content](../../web/docs/feature-replacements.md), [missions](../../web/docs/growth-missions.md), [simulation](../../web/docs/research-institute.md), [plans](../../web/docs/future-plans.md).
 Reviewed against source: 17 December 2026. Live access and providers not checked.
 
