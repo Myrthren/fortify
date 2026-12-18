@@ -2,7 +2,7 @@
 
 Fortify is an operating workspace for online businesses and small teams, with a web dashboard and a Discord bot. It carries business context into research, decisions, plans, content, leads and connected actions, leaving saved work a member can inspect and revisit.
 
-The public homepage presents a narrower first journey: **find prospects  prepare outreach  track progress**. A member can save an offer and audience, review prospects, prepare messages, record pipeline stages, and choose the next action. Generating outreach or approving a prospect does not send an email.
+The public homepage presents a narrower first journey: **find prospects → prepare outreach → track progress**. A member can save an offer and audience, review prospects, prepare messages, record pipeline stages, and choose the next action. Generating outreach or approving a prospect does not send an email.
 
 It serves first-time operators who benefit from guidance and experienced operators who can skip setup. Its Discord community includes online business owners, resellers and creators. Product principles are to reach a saved result quickly; show what agents do and why; connect advice to evidence and plans; bound autonomy; and never present simulations or generated estimates as verified outcomes.
 

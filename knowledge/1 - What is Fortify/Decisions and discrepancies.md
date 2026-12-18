@@ -4,7 +4,7 @@ Keep proposals here until code, configuration and live checks establish shipped 
 
 ## Open decisions
 
-- A subscription redesign has discussed Max ?129, Ultra ?299, possible Hydra, and moving existing payers. No final tier table, migration policy or deployed checkout was verified in this review. Code still uses Free / Pro ?29 / Elite ?79 / Apex ?199.
+- A subscription redesign has discussed Max £129, Ultra £299, possible Hydra, and moving existing payers. No final tier table, migration policy or deployed checkout was verified in this review. Code still uses Free / Pro £29 / Elite £79 / Apex £199.
 - Additional sign-in beyond Discord has been considered. Current auth code configures Discord.
 - A new dashboard reference with white accents has been requested. Visual acceptance of a deployed result remains separate.
 
