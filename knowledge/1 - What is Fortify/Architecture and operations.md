@@ -16,6 +16,8 @@ The web build generates Prisma Client and runs focused schema preparation before
 
 A build, unit test or OAuth redirect does not prove live payment, callback, role assignment or provider behavior. Verify those paths with a controlled account after relevant releases.
 
+**Update log (21 December 2026):** the bot does not announce "vault backup" commits or commits that only change knowledge/. Released to `main`. Announcements already posted stay as they are.
+
 Sources: [README](../../README.md), [web package](../../web/package.json), [Railway config](../../bot/railway.json), [auth](../../web/auth.ts), [AI routing](../../OPENROUTER.md), [bot knowledge](../../web/lib/fortify-knowledge.ts), [update log](../../bot/src/lib/update-log.ts).
 Reviewed against source: 17 December 2026. Deployment not checked.
 

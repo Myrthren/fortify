@@ -2,12 +2,13 @@ import crypto from "node:crypto";
 import { createServer, IncomingMessage, ServerResponse } from "node:http";
 import { Client, EmbedBuilder } from "discord.js";
 import { db } from "./db";
+import { announced } from "./update-filter";
 
 const STATE_ID = "discord-update-log";
 const DEFAULT_CHANNEL_ID = "1507848599927787560";
 const DEFAULT_ROLE_ID = "1469480118912024791";
 
-type Commit = { id: string; message?: string; body?: string };
+type Commit = { id: string; message?: string; body?: string; added?: string[]; removed?: string[]; modified?: string[] };
 type Push = {
   ref: string; before: string; after: string; forced?: boolean; deleted?: boolean; commits: Commit[];
   repository?: { html_url?: string; url?: string };
@@ -132,6 +133,8 @@ export function startUpdateLog(client: Client) {
   const flushDueUnsafe = async (state: State) => {
     const batch = state.batch;
     if (!batch || Date.parse(batch.closesAt) > Date.now()) return false;
+    // Batches saved before the vault filter existed can still hold backups.
+    batch.commits = announced(batch.commits);
     if (!batch.commits.length) { state.batch = null; return true; }
     const bump = determineBump(batch.commits);
     const release: Release = { ...batch, id: crypto.randomUUID(), version: nextVersion(latestVersion(state), bump), bump, visible: true, messageId: "" };
@@ -169,7 +172,7 @@ export function startUpdateLog(client: Client) {
       for (const sha of tracked) if (!(await retained(push, sha))) await reconcile(state, sha);
     }
     for (const commit of push.commits.filter(isRevert)) { const sha = revertedSha(commit); if (sha) await reconcile(state, sha); }
-    const commits = push.commits.filter((commit) => !isRevert(commit));
+    const commits = announced(push.commits.filter((commit) => !isRevert(commit))).map(({ id, message }) => ({ id, message }));
     if (commits.length) {
       if (!state.batch) state.batch = { id: crypto.randomUUID(), startedAt: new Date().toISOString(), closesAt: new Date(Date.now() + windowMs).toISOString(), before: push.before, after: push.after, repositoryUrl: push.repository?.html_url, repositoryApiUrl: push.repository?.url, commits: [] };
       const ids = new Set(state.batch.commits.map((commit) => commit.id));
