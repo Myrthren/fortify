@@ -20,7 +20,7 @@ function load(path, mocks, env, fetch) {
 }
 
 function fixture({ tier = 'FREE', provider, memberships = [], linked = true } = {}) {
-  const env = { WHOP_PLAN_PRO: 'plan_pro', WHOP_PLAN_ELITE: 'plan_elite', WHOP_PLAN_APEX: 'plan_apex', WHOP_APP_API_KEY: 'test', WHOP_WEBHOOK_SECRET: 'ws_test' };
+  const env = { WHOP_PLAN_PRO: 'plan_pro', WHOP_PLAN_ELITE: 'plan_elite', WHOP_PLAN_APEX: 'plan_apex', WHOP_APP_API_KEY: 'test', WHOP_ACCOUNT_ID: 'biz_test', WHOP_WEBHOOK_SECRET: 'ws_test' };
   const state = { id: 'u1', tier, discordId: 'd1', whopUserId: linked ? 'w1' : null,
     subscription: provider ? { provider, tier, status: 'ACTIVE', cancelledAt: null } : null };
   const roles = [];
@@ -36,19 +36,30 @@ function fixture({ tier = 'FREE', provider, memberships = [], linked = true } = 
   const tutorial = { upsert: async ({create}) => { state.tutorial ??= create; } };
   const db = { user, subscription, $transaction: async (fn) => fn({ user, subscription, workspaceTutorialProgress: tutorial }) };
   const mocks = { '@/lib/db': { db }, '@/lib/discord': { syncTierRole: async (...args) => roles.push(args) }, '@/lib/workspace-tutorial': load('lib/workspace-tutorial.ts') };
-  let response = { data: memberships };
+  let response = page(memberships);
+  let queue = [];
+  const requests = [];
   let failed = false;
-  const api = load('lib/whop.ts', mocks, env, async () => ({ ok: !failed, status: failed ? 503 : 200, json: async () => response, text: async () => 'unavailable' }));
-  return { api, state, roles, mocks, env, response: (value) => { response = value; }, fail: () => { failed = true; } };
+  const api = load('lib/whop.ts', mocks, env, async (url, options) => {
+    requests.push({ url: new URL(url), headers: options.headers });
+    const result = queue.length ? queue.shift() : response;
+    return { ok: !failed, status: failed ? 503 : 200, json: async () => result };
+  });
+  return { api, state, roles, mocks, env, requests,
+    response: (value) => { response = value; },
+    pages: (...values) => { queue = values; },
+    fail: () => { failed = true; } };
+
 }
-const member = (tier) => ({ id: `mem_${tier}`, plan: `plan_${tier}` });
+const page = (data, cursor = null) => ({ data, page_info: { has_next_page: cursor !== null, end_cursor: cursor } });
+const member = (tier) => ({ id: `mem_${tier}`, variant_id: `plan_${tier}`, account: { id: 'biz_test' }, user_id: 'w1' });
 
 test('only the first verified Whop subscription enrolls the workspace tutorial', async () => {
   const f = fixture({ memberships: [member('pro')] });
   await f.api.syncWhopTier('u1', 'w1');
   assert.equal(f.state.tutorial.userId, 'u1');
   f.state.tutorial.outcome = 'completed';
-  f.response({data:[member('apex')]});
+  f.response(page([member('apex')]));
   await f.api.syncWhopTier('u1', 'w1');
   assert.equal(f.state.tutorial.outcome, 'completed');
   const returning = fixture({tier:'PRO',provider:'whop',memberships:[member('apex')]});
@@ -81,6 +92,21 @@ test('highest of multiple memberships is used', async () => {
   await f.api.syncWhopTier('u1', 'w1');
   assert.equal(f.state.tier, 'APEX');
 });
+test('Current API lookup pins the request and walks through to the highest tier', async () => {
+  const f = fixture();
+  f.pages(page([member('pro')], 'next+/'), page([member('apex')]));
+  await f.api.syncWhopTier('u1', 'w1');
+  assert.equal(f.state.tier, 'APEX');
+  assert.equal(f.requests.length, 2);
+  for (const { url, headers } of f.requests) {
+    assert.equal(url.origin + url.pathname, 'https://api.whop.com/api/v1/memberships');
+    assert.equal(url.searchParams.get('account_id'), 'biz_test');
+    assert.equal(url.searchParams.get('user_id'), 'w1');
+    assert.deepEqual(url.searchParams.getAll('statuses'), ['active', 'trialing', 'past_due', 'canceling']);
+    assert.equal(headers['Api-Version-Date'], '2026-12-14');
+  }
+  assert.equal(f.requests[1].url.searchParams.get('after'), 'next+/');
+});
 test('PayPal ownership survives both higher Whop membership and Whop expiry', async () => {
   for (const memberships of [[member('apex')], []]) {
     const f = fixture({ tier: 'ELITE', provider: 'paypal', memberships });
@@ -99,16 +125,23 @@ test('stale lookup cannot re-grant access to a disconnected identity', async () 
 });
 test('API failure, missing configuration, malformed or partial data preserve access', async () => {
   for (const change of [f => f.fail(), f => delete f.env.WHOP_PLAN_APEX,
+    f => delete f.env.WHOP_ACCOUNT_ID, f => { f.env.WHOP_ACCOUNT_ID = 'wrong'; },
     f => f.response({}), f => f.response({ data: [], pagination: { next_page: 2 } }),
-    f => f.response({ data: [], pagination: { total_pages: 2, current_page: 1 } })]) {
+    f => f.response({ data: [], page_info: { has_next_page: true } }),
+    f => f.response(page([{ ...member('apex'), variant_id: undefined }])),
+    f => f.response(page([{ ...member('apex'), account: { id: 'biz_other' } }])),
+    f => f.response(page([{ ...member('apex'), user_id: 'w_other' }])),
+    f => f.pages(page([member('pro')], 'next'), page([member('apex')], 'next')),
+    f => f.pages(page([member('pro')], 'next'), page([null]))]) {
     const f = fixture({ tier: 'APEX', provider: 'whop' }); change(f);
     await assert.rejects(f.api.syncWhopTier('u1', 'w1'));
     assert.equal(f.state.tier, 'APEX');
     assert.equal(f.state.subscription.status, 'ACTIVE');
+    assert.deepEqual(f.roles, []);
   }
 });
 test('unknown plans never grant a paid tier', async () => {
-  const f = fixture({ memberships: [{ id: 'other', plan: 'unknown' }] });
+  const f = fixture({ memberships: [member('unknown')] });
   await f.api.syncWhopTier('u1', 'w1');
   assert.equal(f.state.tier, 'FREE');
   assert.equal(f.state.subscription, null);
@@ -122,6 +155,41 @@ test('webhook signatures reject tampering and stale deliveries', () => {
   assert.equal(f.api.verifyWebhook(headers, body + ' '), false);
   headers.set('webhook-timestamp', '1');
   assert.equal(f.api.verifyWebhook(headers, body), false);
+});
+test('signed Current API webhooks update paid access and retry malformed lookups', async () => {
+  const f = fixture({ memberships: [member('pro')] });
+  class NextResponse {
+    constructor(body, { status } = {}) { this.status = status ?? 200; }
+    static json(body) { return new NextResponse(body); }
+  }
+  const notices = [], dms = [];
+  const route = load('app/api/whop/webhook/route.ts', {
+    ...f.mocks, '@/lib/whop': f.api, 'next/server': { NextResponse },
+    '@/lib/notifications': { alertOwner: async (...args) => notices.push(args) },
+    '@/lib/discord': { sendDM: async (...args) => dms.push(args) },
+  }, f.env);
+  async function deliver(type, id) {
+    const raw = JSON.stringify({ type, data: member('pro') });
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const signature = crypto.createHmac('sha256', f.env.WHOP_WEBHOOK_SECRET)
+      .update([id, timestamp, raw].join(".")).digest("base64");
+    return route.POST({ text: async () => raw, headers: new Headers({
+      'webhook-id': id, 'webhook-timestamp': timestamp, 'webhook-signature': 'v1,' + signature,
+    }) });
+  }
+  assert.equal((await deliver('membership.activated', 'evt1')).status, 200);
+  assert.equal(f.state.tier, 'PRO');
+  assert.equal(f.roles[0][1], 'PRO');
+  f.response(page([{ ...member('pro'), variant_id: null }]));
+  assert.equal((await deliver('membership.deactivated', 'evt2')).status, 500);
+  assert.equal(f.state.tier, 'PRO');
+  assert.equal(dms.length, 0);
+  f.response(page([]));
+  assert.equal((await deliver('membership.deactivated', 'evt3')).status, 200);
+  assert.equal(f.state.tier, 'FREE');
+  assert.equal(f.roles[1][1], 'FREE');
+  assert.equal(dms.length, 1);
+  assert.deepEqual(notices.map(([name]) => name), ['dmOwnerNewSub', 'dmOwnerChurn']);
 });
 test('disconnect removes Whop access and preserves PayPal access', async () => {
   for (const provider of ['whop', 'paypal']) {
