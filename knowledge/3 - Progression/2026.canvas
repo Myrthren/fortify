@@ -1,6 +1,6 @@
 {
 	"nodes":[
-		{"id":"b8adbc14f29120af","type":"text","text":"# Fortify 1.0\n\n- [ ] Domain needs to be changed to fortify.link\n- [ ] Fortify accounts are now to become email bound, with discord being an additional connection\n- [ ] UI accents for each of these subscription plans\n\t- [ ] Free - White\n\t- [ ] Plus - Blue\n\t- [ ] Pro - Light Purple\n\t- [ ] Max - Red\n\t- [ ] Ultra - Purple\n\t- [ ] Hydra (When it releases) - Green + Cyan (Gradient)\n- [ ] Add new default profile picture\n- [ ] Fortify \n\n","x":-560,"y":-600,"width":685,"height":630}
+		{"id":"b8adbc14f29120af","type":"text","text":"# Fortify 1.0\n\n- [ ] Domain needs to be changed to fortify.link\n- [x] Fortify accounts are now to become email bound, with discord being an additional connection\n- [x] UI accents for each of these subscription plans\n\t- [x] Free - White\n\t- [x] Plus - Blue\n\t- [x] Pro - Light Purple\n\t- [x] Max - Red\n\t- [x] Ultra - Purple\n\t- [ ] Hydra (When it releases) - Green + Cyan (Gradient)\n- [x] Add new default profile picture\n- [ ] Fortify \n\n","x":-560,"y":-600,"width":685,"height":630}
 	],
 	"edges":[]
 }
