@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useRef, useState, type ComponentType } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 
 type PanelProps = { visible?: boolean; hideLauncher?: boolean; onClose?: () => void };
@@ -22,6 +23,6 @@ export function FortifyAILauncher({ inline = false }: { inline?: boolean }) {
     <button ref={trigger} type="button" className={inline ? "workspace-ai-launcher" : "fortify-ai-launcher"} onClick={() => void open()} disabled={busy} aria-busy={busy} aria-expanded={visible} aria-haspopup="dialog" aria-label={error ? "Chat could not load. Retry Halo" : "Ask Halo"}>
       <Image src="/halo-icon.png" width={18} height={18} alt="" aria-hidden="true"/><span>{busy ? "Opening…" : error ? "Retry chat" : inline ? "Ask Halo" : "Halo AI"}</span>
     </button>
-    {Panel && <Panel visible={visible} hideLauncher onClose={close}/>}
+    {Panel && createPortal(<Panel visible={visible} hideLauncher onClose={close}/>, document.body)}
   </>;
 }
